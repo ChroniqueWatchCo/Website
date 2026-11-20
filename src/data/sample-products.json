@@ -1,48 +1,51 @@
 [
   {
     "id": "sample-01",
-    "name": "Sample Watch 01 — Automatic Silver Dial",
-    "slug": "sample-watch-01",
+    "name": "Casio MTP-B190L-1A — Black Dial Leather Strap",
+    "slug": "casio-mtp-b190l-1a",
     "type": "original",
-    "brand": { "name": "Sample Brand Alpha", "slug": "sample-brand-alpha" },
+    "brand": { "name": "Casio", "slug": "casio" },
     "gender": "men",
-    "movement": "automatic",
+    "movement": "quartz",
     "chronograph": false,
     "condition": "new",
-    "price": 132850,
-    "oldPrice": 149000,
+    "price": 17500,
     "images": [
-      { "local": "/placeholders/watch-a.svg", "alt": "Sample Watch 01 front view, silver dial on dark background" },
-      { "local": "/placeholders/watch-b.svg", "alt": "Sample Watch 01 side view showing crown" }
+      { "local": "/images/casio-mtp-b190-1a.jpeg", "alt": "Casio MTP-B190L-1A front view, black dial with stainless steel case on black leather strap" }
     ],
-    "shortDescription": "SAMPLE DATA ONLY — this is not a real listing. Replace with the shop's own product and photo.",
+    "shortDescription": "Classic Casio dress watch with a clean black dial, date window and genuine leather strap. Price to be confirmed by owner.",
     "specs": [
-      { "label": "Movement", "value": "Automatic (sample)" },
-      { "label": "Case size", "value": "40 mm (sample)" },
-      { "label": "Water resistance", "value": "REPLACE_ME" }
+      { "label": "Movement", "value": "Quartz" },
+      { "label": "Case size", "value": "46 x 37.5 x 8.7 mm" },
+      { "label": "Strap", "value": "Genuine leather" },
+      { "label": "Water resistance", "value": "50 m" }
     ],
-    "accessories": ["Sample box", "Sample papers"],
+    "accessories": [],
     "inStock": true,
     "featured": true,
     "createdAt": "2026-11-01T10:00:00Z"
   },
   {
     "id": "sample-02",
-    "name": "Sample Watch 02 — Chronograph Black Dial",
-    "slug": "sample-watch-02",
+    "name": "Casio MTP-V006D-7B — White Dial Steel Bracelet",
+    "slug": "casio-mtp-v006d-7b",
     "type": "original",
-    "brand": { "name": "Sample Brand Alpha", "slug": "sample-brand-alpha" },
+    "brand": { "name": "Casio", "slug": "casio" },
     "gender": "men",
     "movement": "quartz",
-    "chronograph": true,
+    "chronograph": false,
     "condition": "new",
-    "price": 89500,
+    "price": 16500,
     "images": [
-      { "local": "/placeholders/watch-b.svg", "alt": "Sample Watch 02 front view, black chronograph dial" },
-      { "local": "/placeholders/watch-c.svg", "alt": "Sample Watch 02 caseback view" }
+      { "local": "/images/casio-mtp-v006d-7b.jpeg", "alt": "Casio MTP-V006D-7B front view, white dial with stainless steel bracelet" }
     ],
-    "shortDescription": "SAMPLE DATA ONLY — this is not a real listing.",
-    "specs": [{ "label": "Movement", "value": "Quartz chronograph (sample)" }],
+    "shortDescription": "Slim Casio dress watch with a white dial, baton indices and stainless steel bracelet. Price to be confirmed by owner.",
+    "specs": [
+      { "label": "Movement", "value": "Quartz" },
+      { "label": "Case size", "value": "49 x 39 x 9 mm" },
+      { "label": "Bracelet", "value": "Stainless steel" },
+      { "label": "Water resistance", "value": "30 m" }
+    ],
     "accessories": ["Sample box"],
     "inStock": true,
     "featured": true,

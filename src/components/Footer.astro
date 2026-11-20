@@ -8,8 +8,8 @@ interface Props { settings: SiteSettings; policies: PolicyPage[]; }
 const { settings, policies } = Astro.props;
 const waLink = buildGenericWhatsAppLink(settings.whatsappNumber, settings.storeName);
 
-// Same optional logo as the header (public/logo.svg).
-const LOGO_SRC = '/logo.svg';
+// Same optional logo as the header (public/images/logo.jpeg).
+const LOGO_SRC = '/images/logo.jpeg';
 const hasLogoFile = existsSync(new URL(`../../public${LOGO_SRC}`, import.meta.url));
 
 const group = (cat: PolicyPage['category']) =>
