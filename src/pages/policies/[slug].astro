@@ -1,0 +1,70 @@
+---
+/** /policies/[slug]/ — policy pages (Section 8.8). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getPolicies, getSettings } from '../lib/data';
+import type { PolicyPage } from '../lib/types';
+
+export async function getStaticPaths() {
+  const policies = await getPolicies();
+  return policies.map((p) => ({ params: { slug: p.slug }, props: { policy: p } }));
+}
+
+const { policy } = Astro.props as { policy: PolicyPage };
+const settings = await getSettings();
+const policies = await getPolicies();
+const others = policies.filter((x) => x.slug !== policy.slug);
+
+const categoryLabel =
+  policy.category === 'original' ? 'Original watches' :
+  policy.category === 'replica' ? 'Replica watches' : 'General';
+---
+<BaseLayout
+  settings={settings}
+  policies={policies}
+  title={`${policy.title} — ${settings.storeName}`}
+  description={`${policy.title} (${categoryLabel}) for ${settings.storeName}.`}
+  path={`/policies/${policy.slug}/`}
+>
+  <div class="container">
+    <Breadcrumbs current={policy.title} />
+    <article class="policy">
+      <p class="eyebrow">{categoryLabel}</p>
+      <h1>{policy.title}</h1>
+      {policy.body.map((b) => {
+        if (b.style === 'h2') return <h2>{b.text}</h2>;
+        if (b.style === 'h3') return <h3>{b.text}</h3>;
+        if (b.style === 'bullet') return <li class="bullet">{b.text}</li>;
+        if (b.style === 'number') return <li class="number">{b.text}</li>;
+        return b.href && b.hrefText ? (
+          <p>{b.text} <a href={b.href} rel="noopener noreferrer">{b.hrefText}</a></p>
+        ) : (
+          <p>{b.text}</p>
+        );
+      })}
+    </article>
+
+    {others.length > 0 && (
+      <nav class="more" aria-label="Other policy pages">
+        <h2>Other policies</h2>
+        <ul>{others.map((x) => <li><a href={`/policies/${x.slug}/`}>{x.title}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .container { max-width: 760px; margin: 0 auto; padding: var(--s-6) var(--s-4); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-size: 0.8rem; margin: 0 0 var(--s-1); }
+  h1 { margin: 0 0 var(--s-4); font-size: clamp(1.5rem, 4vw, 2rem); }
+  .policy h2 { font-size: 1.2rem; margin: var(--s-6) 0 var(--s-2); color: var(--gold); }
+  .policy h3 { font-size: 1.05rem; margin: var(--s-5) 0 var(--s-2); }
+  .policy p { line-height: 1.65; color: var(--text-dim); }
+  .policy a { color: var(--gold); }
+  li.bullet { list-style: disc; margin-left: 1.4rem; color: var(--text-dim); line-height: 1.6; }
+  li.number { list-style: decimal; margin-left: 1.4rem; color: var(--text-dim); line-height: 1.6; }
+  .more { margin-top: var(--s-8); border-top: 1px solid var(--border); padding-top: var(--s-4); }
+  .more h2 { font-size: 1rem; margin: 0 0 var(--s-2); }
+  .more ul { padding-left: 1.2rem; }
+  .more a { color: var(--gold); }
+</style>
