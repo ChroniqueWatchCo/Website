@@ -93,7 +93,7 @@ for (const p of products) {
 }
 
 if (IS_PRODUCTION && report.usingSampleData) {
-  errors.push('FATAL: production build was generated from sample data (SANITY_PROJECT_ID missing or Sanity fetch fell back). Refusing to publish.');
+  errors.push('FATAL: production build was generated from sample data. Fix: deploy the Sanity Studio in this repo, create Site Settings + at least one Product in it and click Publish, then push again. Until then Netlify keeps serving the previous successful deploy.');
 }
 
 /* ---------------- Policies referenced by product pages ---------------- */
