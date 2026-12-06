@@ -1,0 +1,196 @@
+{
+  "usingSampleData": true,
+  "settings": {
+    "storeName": "Chronique Watch Co.",
+    "whatsappNumber": "REPLACE_ME_WHATSAPP"
+  },
+  "products": [
+    {
+      "name": "Casio MTP-B190L-1A — Black Dial Leather Strap",
+      "slug": "casio-mtp-b190l-1a",
+      "type": "original",
+      "price": 17500,
+      "brand": {
+        "name": "Casio",
+        "slug": "casio"
+      },
+      "images": [
+        {
+          "alt": "Casio MTP-B190L-1A front view, black dial with stainless steel case on black leather strap",
+          "local": "/images/casio-mtp-b190-1a.jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Casio MTP-V006D-7B — White Dial Steel Bracelet",
+      "slug": "casio-mtp-v006d-7b",
+      "type": "original",
+      "price": 16500,
+      "brand": {
+        "name": "Casio",
+        "slug": "casio"
+      },
+      "images": [
+        {
+          "alt": "Casio MTP-V006D-7B front view, white dial with stainless steel bracelet",
+          "local": "/images/casio-mtp-v006d-7b.jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Watch 03 — Pre-owned Gold Tone",
+      "slug": "sample-watch-03-preowned",
+      "type": "original",
+      "price": 76000,
+      "oldPrice": 95000,
+      "brand": {
+        "name": "Sample Brand Beta",
+        "slug": "sample-brand-beta"
+      },
+      "images": [
+        {
+          "alt": "Sample Watch 03 front view, gold tone dial",
+          "local": "/placeholders/watch-c.svg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Watch 04 — Ladies Quartz White",
+      "slug": "sample-watch-04-ladies",
+      "type": "original",
+      "price": 42500,
+      "brand": {
+        "name": "Sample Brand Beta",
+        "slug": "sample-brand-beta"
+      },
+      "images": [
+        {
+          "alt": "Sample Watch 04 front view, white ladies dial",
+          "local": "/placeholders/watch-d.svg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Replica 01 — Diver Style Blue Dial",
+      "slug": "sample-replica-01-diver",
+      "type": "replica",
+      "price": 18500,
+      "oldPrice": 22000,
+      "brand": {
+        "name": "Sample Brand Gamma",
+        "slug": "sample-brand-gamma"
+      },
+      "images": [
+        {
+          "alt": "Sample Replica 01 front view, blue diver dial",
+          "local": "/placeholders/watch-a.svg"
+        },
+        {
+          "alt": "Sample Replica 01 on-wrist view",
+          "local": "/placeholders/watch-d.svg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Replica 02 — Dress Watch Slim",
+      "slug": "sample-replica-02-dress",
+      "type": "replica",
+      "price": 9900,
+      "brand": {
+        "name": "Sample Brand Gamma",
+        "slug": "sample-brand-gamma"
+      },
+      "images": [
+        {
+          "alt": "Sample Replica 02 front view, slim dress watch",
+          "local": "/placeholders/watch-b.svg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Replica 03 — Chronograph Panda Dial",
+      "slug": "sample-replica-03-panda",
+      "type": "replica",
+      "price": 14750,
+      "brand": {
+        "name": "Sample Brand Delta",
+        "slug": "sample-brand-delta"
+      },
+      "images": [
+        {
+          "alt": "Sample Replica 03 front view, panda chronograph dial",
+          "local": "/placeholders/watch-c.svg"
+        }
+      ]
+    },
+    {
+      "name": "Sample Replica 04 — Ladies Two-Tone",
+      "slug": "sample-replica-04-ladies",
+      "type": "replica",
+      "price": 8200,
+      "oldPrice": 10000,
+      "brand": {
+        "name": "Sample Brand Delta",
+        "slug": "sample-brand-delta"
+      },
+      "images": [
+        {
+          "alt": "Sample Replica 04 front view, two-tone ladies watch",
+          "local": "/placeholders/watch-d.svg"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "slug": "about",
+      "title": "About us",
+      "category": "general"
+    },
+    {
+      "slug": "shipping",
+      "title": "Shipping & delivery",
+      "category": "general"
+    },
+    {
+      "slug": "payment-terms",
+      "title": "Payment terms",
+      "category": "general"
+    },
+    {
+      "slug": "terms",
+      "title": "Terms & conditions",
+      "category": "general"
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy policy",
+      "category": "general"
+    },
+    {
+      "slug": "faqs",
+      "title": "FAQs",
+      "category": "general"
+    },
+    {
+      "slug": "warranty-original",
+      "title": "Warranty (Original watches)",
+      "category": "original"
+    },
+    {
+      "slug": "returns-original",
+      "title": "Returns & exchange (Original watches)",
+      "category": "original"
+    },
+    {
+      "slug": "warranty-replica",
+      "title": "Warranty (Replica watches)",
+      "category": "replica"
+    },
+    {
+      "slug": "returns-replica",
+      "title": "Returns & exchange (Replica watches)",
+      "category": "replica"
+    }
+  ]
+}
