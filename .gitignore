@@ -1,1 +1,6 @@
 *.bundle
+*.patch
+.astro/
+.env
+dist/
+node_modules/

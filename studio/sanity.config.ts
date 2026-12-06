@@ -5,7 +5,7 @@ import { schemaStructure } from './structure';
 import { schemaTypes } from './schemaTypes';
 
 // Replace with your Sanity Project ID (from https://sanity.io/manage) before running `npm run dev`.
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? 'REPLACE_WITH_YOUR_PROJECT_ID';
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? '6orr4mxc';
 const dataset = process.env.SANITY_STUDIO_DATASET ?? 'production';
 
 export default defineConfig({

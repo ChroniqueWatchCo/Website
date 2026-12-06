@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://REPLACE_ME.netlify.app/sitemap-index.xml
