@@ -72,64 +72,89 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
   path={`/watch/${product.slug}/`}
   hasStickyBar={true}
 >
-  <div class="wrap product-page">
-    <Breadcrumbs product={product} />
+  <div class="container product-page">
+    <Breadcrumbs product={product} current={product.name} />
 
     <div class="product-layout">
-      <!-- Gallery -->
-      <Gallery images={product.images} productName={product.name} />
+      <div class="product-media">
+        <Gallery images={product.images} productName={product.name} />
+      </div>
 
-      <!-- Buy column -->
-      <div class="buy">
-        <div class="badges">
-          <TypeBadge type={product.type} />
-          {product.condition === 'pre-owned' && <span class="tag tag--muted">Pre-owned</span>}
-          {!product.inStock && <span class="tag tag--soldout">Sold out</span>}
-        </div>
+      <section class="buy" aria-labelledby="product-name">
+        <div class="buy-card">
+          <div class="product-heading">
+            <div class="badges">
+              <TypeBadge type={product.type} />
+              {product.condition === 'pre-owned' && <span class="tag tag--muted">Pre-owned</span>}
+              {!product.inStock && <span class="tag tag--soldout">Sold out</span>}
+            </div>
 
-        <h1>{product.name}</h1>
-        <p class="brand-line">{product.brand?.name}</p>
-
-        <Price
-          price={product.price}
-          oldPrice={product.oldPrice}
-          currencyLabel={settings.currencyLabel}
-          large={true}
-        />
-
-        <OrderButton product={product} settings={settings} url={canonical} large={true} />
-
-        {paymentNote && (
-          <div class="info-card">
-            <h2 class="info-card__title">Payment &amp; delivery</h2>
-            <p>{paymentNote}</p>
-            {settings.deliveryNote && <p>{settings.deliveryNote}</p>}
+            <p class="brand-line">{product.brand?.name}</p>
+            <h1 id="product-name">{product.name}</h1>
+            <p class:list={['availability', { 'availability--soldout': !product.inStock }]}>
+              <span class="availability__dot" aria-hidden="true"></span>
+              {product.inStock ? 'Available to order' : 'Currently sold out'}
+            </p>
           </div>
+
+          <Price
+            price={product.price}
+            oldPrice={product.oldPrice}
+            currencyLabel={settings.currencyLabel}
+            large={true}
+          />
+
+          <OrderButton product={product} settings={settings} url={canonical} large={true} />
+
+          {paymentNote && (
+            <div class="info-card">
+              <h2 class="info-card__title">Payment &amp; delivery</h2>
+              <p>{paymentNote}</p>
+              {settings.deliveryNote && <p>{settings.deliveryNote}</p>}
+            </div>
+          )}
+
+          <TrustStrip items={settings.trustItems} />
+
+          {(warranty || returns) && (
+            <ul class="policy-links">
+              {warranty && <li><a href={`/policies/${warranty.slug}/`}>Warranty ({typeLabel})</a></li>}
+              {returns && <li><a href={`/policies/${returns.slug}/`}>Returns &amp; exchange ({typeLabel})</a></li>}
+              <li><a href="/policies/payment-terms/">Payment terms</a></li>
+              <li><a href="/contact/">Questions? Contact us</a></li>
+            </ul>
+          )}
+        </div>
+      </section>
+    </div>
+
+    {(product.shortDescription || product.specs?.length > 0 || product.accessories?.length > 0) && (
+      <div class="product-details">
+        {product.shortDescription && (
+          <section class="detail-card" aria-labelledby="about-watch">
+            <p class="eyebrow">The watch</p>
+            <h2 id="about-watch">About this watch</h2>
+            <p class="detail-copy">{product.shortDescription}</p>
+          </section>
         )}
 
-        <TrustStrip items={settings.trustItems} />
-
-        {(warranty || returns) && (
-          <ul class="policy-links">
-            {warranty && <li><a href={`/policies/${warranty.slug}/`}>Warranty ({typeLabel})</a></li>}
-            {returns && <li><a href={`/policies/${returns.slug}/`}>Returns &amp; exchange ({typeLabel})</a></li>}
-            <li><a href="/policies/payment-terms/">Payment terms</a></li>
-            <li><a href="/contact/">Questions? Contact us</a></li>
-          </ul>
+        {(product.specs?.length > 0 || product.movement) && (
+          <section class="detail-card" aria-labelledby="watch-specifications">
+            <p class="eyebrow">At a glance</p>
+            <h2 id="watch-specifications">Specifications</h2>
+            <Specs specs={product.specs} movement={product.movement} condition={product.condition} />
+          </section>
         )}
-
-        {product.shortDescription && <p class="desc">{product.shortDescription}</p>}
-
-        <Specs specs={product.specs} movement={product.movement} condition={product.condition} />
 
         {product.accessories?.length > 0 && (
-          <section class="accessories">
-            <h2>Included accessories</h2>
+          <section class="detail-card accessories" aria-labelledby="included-accessories">
+            <p class="eyebrow">In the box</p>
+            <h2 id="included-accessories">Included accessories</h2>
             <ul>{product.accessories.map((a) => <li>{a}</li>)}</ul>
           </section>
         )}
       </div>
-    </div>
+    )}
 
     {related.length > 0 && (
       <section class="related">
@@ -160,26 +185,84 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
 </BaseLayout>
 
 <style>
-  .product-page { padding-top: var(--s-4); }
-  .product-layout { display: grid; gap: var(--s-6); }
-  @media (min-width: 900px) {
-    .product-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-    .buy { position: sticky; top: var(--s-4); }
+  .product-page { padding-block: var(--s-4) var(--s-8); }
+  .product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+    margin-top: var(--s-4);
   }
-  .badges { display: flex; gap: var(--s-2); align-items: center; margin-bottom: var(--s-2); }
-  h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 var(--s-1); }
-  .brand-line { color: var(--silver-dim); margin: 0 0 var(--s-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+  .product-media { min-width: 0; }
+  .buy-card {
+    display: grid;
+    gap: var(--s-4);
+    padding: var(--s-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+  .product-heading h1 {
+    font-size: clamp(1.75rem, 2.1rem + 0.7vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-bottom: var(--s-3); }
+  .brand-line { color: var(--silver-muted); margin: 0 0 var(--s-2); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin: var(--s-3) 0 0;
+    color: var(--success);
+    font-size: 0.9rem;
+  }
+  .availability__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .availability--soldout { color: var(--danger); }
   .tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
-  .tag--muted { border: 1px solid var(--silver-border); color: var(--silver-dim); }
-  .tag--soldout { background: #5a1f1f; color: #ffd9d9; }
-  .info-card { background: var(--surface); border: 1px solid var(--silver-border); border-radius: 10px; padding: var(--s-3) var(--s-4); margin-top: var(--s-4); }
-  .info-card__title { font-size: 0.95rem; margin: 0 0 var(--s-1); color: var(--gold); }
-  .info-card p { margin: var(--s-1) 0; font-size: 0.9rem; color: var(--text-dim); }
-  .policy-links { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: grid; gap: var(--s-1); }
-  .policy-links a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
-  .desc { margin-top: var(--s-4); color: var(--text-dim); line-height: 1.55; }
-  .accessories h2, .related h2 { font-size: 1.15rem; margin: var(--s-6) 0 var(--s-3); }
-  .accessories ul { padding-left: 1.2rem; color: var(--text-dim); }
+  .tag--muted { border: 1px solid var(--border); color: var(--silver-muted); }
+  .tag--soldout { background: var(--danger); color: var(--text); }
+  .info-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--s-3) var(--s-4); }
+  .info-card__title { font-size: 1rem; margin: 0 0 var(--s-2); color: var(--gold); }
+  .info-card p { margin: var(--s-1) 0 0; font-size: 0.9rem; color: var(--silver); }
+  .info-card p:first-of-type { margin-top: 0; }
+  .policy-links {
+    list-style: none;
+    padding: var(--s-3) 0 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    border-top: 1px solid var(--border);
+  }
+  .policy-links li { margin: 0; }
+  .policy-links a { color: var(--silver-muted); text-decoration: underline; text-underline-offset: 3px; font-size: 0.88rem; }
+  .product-details { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .detail-card {
+    min-width: 0;
+    padding: var(--s-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+  .detail-card h2 { font-size: 1.2rem; margin-bottom: var(--s-3); }
+  .detail-card .eyebrow { margin-bottom: var(--s-1); color: var(--gold); }
+  .detail-copy { color: var(--silver); line-height: 1.7; margin: 0; }
+  .accessories ul { padding-left: 1.2rem; color: var(--silver); margin-bottom: 0; }
+  .related { margin-top: var(--s-7); }
+  .related h2 { font-size: 1.35rem; margin: 0 0 var(--s-4); }
+
+  @media (min-width: 900px) {
+    .product-layout {
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: clamp(var(--s-5), 4vw, var(--s-8));
+    }
+    .buy { position: sticky; top: var(--s-4); }
+    .buy-card, .detail-card { padding: var(--s-5); }
+  }
+  @media (min-width: 768px) {
+    .product-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   /* Sticky order bar (9.2): fixed bottom, mobile only, solid surface */
   .order-bar {

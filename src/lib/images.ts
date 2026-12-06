@@ -24,14 +24,15 @@ export const CARD_SIZES = '(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw
 export const GALLERY_SIZES = '(min-width:900px) 50vw, 92vw';
 
 function sanityBase(assetId: string): string {
-  // assetId like "image-<projectId>-<dataset>-<hash>-jpg"
-  const parts = assetId.split('-');
-  const ext = parts.pop() ?? 'jpg';
-  const hash = parts.pop();
-  const dataset = parts.shift(); // after "image"
-  parts.shift(); // drop "image"
-  const projectId = parts.shift();
-  return `https://cdn.sanity.io/images/${projectId}/${dataset}/${hash}.${ext}`;
+  const match = /^image-([^-]+)-(\d+x\d+)-([a-z0-9]+)$/i.exec(assetId);
+  if (!match) throw new Error('Invalid Sanity image asset ID.');
+
+  const [, hash, dimensions, extension] = match;
+  const projectId = process.env.SANITY_PROJECT_ID;
+  if (!projectId) throw new Error('SANITY_PROJECT_ID is required to build Sanity image URLs.');
+
+  const dataset = process.env.SANITY_DATASET || 'production';
+  return `https://cdn.sanity.io/images/${projectId}/${dataset}/${hash}-${dimensions}.${extension}`;
 }
 
 function sanityUrl(base: string, w: number, h: number, img: ProductImage): string {
