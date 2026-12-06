@@ -10,6 +10,7 @@
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -45,18 +46,21 @@ for (const { file, size } of files) {
   else if (file.endsWith('.css')) cssTotal += gz(file);
 }
 
-/* Per-page weight: html + inline-referenced assets are counted globally, so
-   we just report the largest HTML page against the per-page budget. */
+/* Per-page weight: Astro inlines scoped component styles into each HTML page,
+   so a style block is shipped once per page — summing them across all pages
+   would double-count identical CSS. Measure unique inline CSS instead:
+   collect every distinct <style> block across the site, gzip each once. */
 const htmlFiles = files.filter((f) => f.file.endsWith('.html'));
 let worstHtml = { file: '', size: 0 };
+const uniqueInlineCss = new Set();
 for (const h of htmlFiles) {
   const raw = readFileSync(h.file, 'utf8');
-  // Inline styles count toward CSS budget too (astro inlineStylesheets:auto).
-  const inlineCss = [...raw.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
-    .reduce((n, m) => n + zlib.gzipSync(m[1]).length, 0);
-  cssTotal += inlineCss;
+  for (const m of raw.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+    uniqueInlineCss.add(m[1]);
+  }
   if (h.size > worstHtml.size) worstHtml = { file: h.file, size: h.size };
 }
+for (const css of uniqueInlineCss) cssTotal += zlib.gzipSync(Buffer.from(css)).length;
 
 /* Images over budget. */
 const bigImages = files.filter(

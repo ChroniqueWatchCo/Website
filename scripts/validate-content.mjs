@@ -38,10 +38,14 @@ const warn = (msg) => errors.push(msg);
 const s = report.settings ?? {};
 const waDigits = String(s.whatsappNumber ?? '').replace(/\D/g, '');
 if (!s.storeName || String(s.storeName).includes('REPLACE_ME')) {
-  warn('Site Settings: storeName is missing or still a REPLACE_ME placeholder.');
+  const msg = 'Site Settings: storeName is missing or still a REPLACE_ME placeholder.';
+  if (IS_PRODUCTION) warn(msg);
+  else console.warn(`[validate-content] WARNING (dev/sample data): ${msg}`);
 }
 if (!(waDigits.length >= 10 && waDigits.length <= 15)) {
-  warn(`Site Settings: whatsappNumber "${s.whatsappNumber}" is invalid (need 10–15 digits, international format without + or spaces).`);
+  const msg = `Site Settings: whatsappNumber "${s.whatsappNumber}" is invalid (need 10–15 digits, international format without + or spaces).`;
+  if (IS_PRODUCTION) warn(msg);
+  else console.warn(`[validate-content] WARNING (dev/sample data): ${msg}`);
 }
 
 /* ---------------- Products ---------------- */

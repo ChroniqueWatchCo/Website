@@ -1,9 +1,9 @@
 ---
 /** /policies/[slug]/ — policy pages (Section 8.8). */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { getPolicies, getSettings } from '../lib/data';
-import type { PolicyPage } from '../lib/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPolicies, getSettings } from '../../lib/data';
+import type { PolicyPage } from '../../lib/types';
 
 export async function getStaticPaths() {
   const policies = await getPolicies();

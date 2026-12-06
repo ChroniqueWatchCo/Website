@@ -26,7 +26,7 @@ const {
   jsonLd, path = Astro.url.pathname, hasStickyBar = false,
 } = Astro.props;
 
-const canonical = absoluteUrl(Astro.site, path);
+const canonical = absoluteUrl(String(Astro.site), path);
 
 /* Content report for scripts/validate-content.mjs (Section 14.2).
    Every page writes the same file; it contains the full cached dataset. */

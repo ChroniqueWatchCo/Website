@@ -26,7 +26,7 @@ const settings = await getSettings();
 const policies = await getPolicies();
 const related = await getRelated(product);
 
-const canonical = absoluteUrl(Astro.site, `/watch/${product.slug}/`);
+const canonical = absoluteUrl(String(Astro.site), `/watch/${product.slug}/`);
 const isReplica = product.type === 'replica';
 const mainImg = product.images[0];
 
