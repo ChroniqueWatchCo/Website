@@ -1,0 +1,24 @@
+{
+  "name": "chronique-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "start": "sanity start"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@sanity/vision": "^3.64.1",
+    "sanity": "^3.64.1",
+    "styled-components": "^6.1.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/styled-components": "^5.1.34",
+    "typescript": "^5.7.2"
+  }
+}

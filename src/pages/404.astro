@@ -1,0 +1,35 @@
+---
+/** 404 page (Section 8.10). Netlify serves dist/404.html automatically. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPolicies, getSettings } from '../lib/data';
+
+const settings = await getSettings();
+const policies = await getPolicies();
+---
+<BaseLayout
+  settings={settings}
+  policies={policies}
+  title={`Page not found — ${settings.storeName}`}
+  description="The page you were looking for does not exist."
+  path="/404"
+>
+  <div class="container">
+    <p class="code">404</p>
+    <h1>We couldn't find that page</h1>
+    <p class="muted">The watch or page may have been sold or removed.</p>
+    <ul class="links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/original/">Original watches</a></li>
+      <li><a href="/replica/">Replica watches</a></li>
+      <li><a href="/contact/">Contact us</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .container { max-width: 640px; margin: 0 auto; padding: var(--s-8) var(--s-4); text-align: center; }
+  .code { font-size: 4rem; color: var(--gold); font-weight: 800; margin: 0; line-height: 1; }
+  h1 { margin: var(--s-3) 0 var(--s-2); }
+  .links { list-style: none; padding: 0; display: flex; gap: var(--s-4); justify-content: center; flex-wrap: wrap; margin-top: var(--s-6); }
+  .links a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+</style>

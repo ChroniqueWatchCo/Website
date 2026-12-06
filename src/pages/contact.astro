@@ -1,0 +1,64 @@
+---
+/** /contact/ — contact page (Section 8.9). No forms, WhatsApp-first. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import OrderButton from '../components/OrderButton.astro';
+import { getPolicies, getSettings } from '../lib/data';
+import { isValidWhatsAppNumber } from '../lib/whatsapp';
+
+const settings = await getSettings();
+const policies = await getPolicies();
+const waOk = isValidWhatsAppNumber(settings.whatsappNumber);
+---
+<BaseLayout
+  settings={settings}
+  policies={policies}
+  title={`Contact — ${settings.storeName}`}
+  description={`Contact ${settings.storeName} on WhatsApp for watch orders, availability and questions.`}
+  path="/contact/"
+>
+  <div class="container">
+    <Breadcrumbs current="Contact" />
+    <h1>Contact us</h1>
+    <p class="muted lead">
+      The fastest way to reach {settings.storeName} is WhatsApp — send us the watch name or a
+      screenshot and we will confirm availability right away.
+    </p>
+
+    {waOk ? (
+      <OrderButton settings={settings} large={true} />
+    ) : (
+      <p class="warn">Contact is being set up — the shop has not configured its WhatsApp number yet.</p>
+    )}
+
+    <dl class="details">
+      {settings.contactPhone && (<><dt>Phone</dt><dd>{settings.contactPhone}</dd></>)}
+      {settings.contactEmail && (
+        <><dt>Email</dt><dd><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></dd></>
+      )}
+      {settings.address && (<><dt>Address</dt><dd>{settings.address}</dd></>)}
+      {settings.openingHours && (<><dt>Opening hours</dt><dd>{settings.openingHours}</dd></>)}
+    </dl>
+
+    <ul class="socials">
+      {settings.instagramUrl && <li><a href={settings.instagramUrl} rel="noopener noreferrer" target="_blank">Instagram</a></li>}
+      {settings.facebookUrl && <li><a href={settings.facebookUrl} rel="noopener noreferrer" target="_blank">Facebook</a></li>}
+      {settings.tiktokUrl && <li><a href={settings.tiktokUrl} rel="noopener noreferrer" target="_blank">TikTok</a></li>}
+      {settings.youtubeUrl && <li><a href={settings.youtubeUrl} rel="noopener noreferrer" target="_blank">YouTube</a></li>}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .container { max-width: 720px; margin: 0 auto; padding: var(--s-6) var(--s-4); }
+  h1 { margin: var(--s-4) 0 var(--s-2); }
+  .lead { line-height: 1.6; }
+  .warn { background: #3a2b10; border: 1px solid var(--gold); color: #ffe9b8; padding: var(--s-3); border-radius: 8px; }
+  .details { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-4); margin-top: var(--s-6); }
+  dt { color: var(--silver-dim); font-weight: 600; }
+  dd { margin: 0; color: var(--text); }
+  .details a { color: var(--gold); }
+  .socials { list-style: none; display: flex; gap: var(--s-4); padding: 0; margin-top: var(--s-6); }
+  .socials:empty { display: none; }
+  .socials a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+</style>

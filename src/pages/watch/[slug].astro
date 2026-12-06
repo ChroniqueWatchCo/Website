@@ -1,0 +1,210 @@
+---
+/** Product detail page — /watch/[slug]/ (Sections 8.7 & 9). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TypeBadge from '../../components/TypeBadge.astro';
+import Price from '../../components/Price.astro';
+import Gallery from '../../components/Gallery.astro';
+import Specs from '../../components/Specs.astro';
+import OrderButton from '../../components/OrderButton.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import type { Product } from '../../lib/types';
+import {
+  getProducts, getPolicies, getRelated, getSettings, absoluteUrl,
+} from '../../lib/data';
+import { ogImage as buildOg } from '../../lib/images';
+import { buildWhatsAppLink } from '../../lib/whatsapp';
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const settings = await getSettings();
+const policies = await getPolicies();
+const related = await getRelated(product);
+
+const canonical = absoluteUrl(String(Astro.site), `/watch/${product.slug}/`);
+const isReplica = product.type === 'replica';
+const mainImg = product.images[0];
+
+/* Policy links for this product's type (Section 2.5). */
+const policyFor = (kind: 'warranty' | 'returns') =>
+  policies.find((x) => x.slug === `${kind}-${product.type}`) ??
+  policies.find((x) => x.category === product.type && x.title.toLowerCase().includes(kind));
+
+const warranty = policyFor('warranty');
+const returns = policyFor('returns');
+
+const paymentNote = product.paymentNoteOverride || settings.paymentTerms;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.shortDescription ?? undefined,
+  brand: { '@type': 'Brand', name: product.brand?.name },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'PKR',
+    price: product.price,
+    availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    url: canonical,
+  },
+};
+
+const title = `${product.name} — ${isReplica ? 'Replica' : 'Original'} Watch | ${settings.storeName}`;
+const description =
+  product.shortDescription ??
+  `${product.name} (${isReplica ? 'Replica' : 'Original'}). Order on WhatsApp.`;
+const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.ogImage) : null;
+---
+<BaseLayout
+  settings={settings}
+  policies={policies}
+  title={title}
+  description={description}
+  ogImage={pageOg}
+  ogType="product"
+  jsonLd={jsonLd}
+  path={`/watch/${product.slug}/`}
+  hasStickyBar={true}
+>
+  <div class="wrap product-page">
+    <Breadcrumbs product={product} />
+
+    <div class="product-layout">
+      <!-- Gallery -->
+      <Gallery images={product.images} productName={product.name} />
+
+      <!-- Buy column -->
+      <div class="buy">
+        <div class="badges">
+          <TypeBadge type={product.type} />
+          {product.condition === 'pre-owned' && <span class="tag tag--muted">Pre-owned</span>}
+          {!product.inStock && <span class="tag tag--soldout">Sold out</span>}
+        </div>
+
+        <h1>{product.name}</h1>
+        <p class="brand-line">{product.brand?.name}</p>
+
+        <Price
+          price={product.price}
+          oldPrice={product.oldPrice}
+          currencyLabel={settings.currencyLabel}
+          large={true}
+        />
+
+        {isReplica && (
+          <p class="disclosure" role="note">⚠ {settings.replicaDisclosure}</p>
+        )}
+
+        <OrderButton product={product} settings={settings} url={canonical} large={true} />
+
+        {paymentNote && (
+          <div class="info-card">
+            <h2 class="info-card__title">Payment &amp; delivery</h2>
+            <p>{paymentNote}</p>
+            {settings.deliveryNote && <p>{settings.deliveryNote}</p>}
+          </div>
+        )}
+
+        <TrustStrip items={settings.trustItems} />
+
+        {(warranty || returns) && (
+          <ul class="policy-links">
+            {warranty && <li><a href={`/policies/${warranty.slug}/`}>Warranty ({isReplica ? 'Replica' : 'Original'})</a></li>}
+            {returns && <li><a href={`/policies/${returns.slug}/`}>Returns &amp; exchange ({isReplica ? 'Replica' : 'Original'})</a></li>}
+            <li><a href="/policies/payment-terms/">Payment terms</a></li>
+            <li><a href="/contact/">Questions? Contact us</a></li>
+          </ul>
+        )}
+
+        {product.shortDescription && <p class="desc">{product.shortDescription}</p>}
+
+        <Specs specs={product.specs} movement={product.movement} condition={product.condition} />
+
+        {product.accessories?.length > 0 && (
+          <section class="accessories">
+            <h2>Included accessories</h2>
+            <ul>{product.accessories.map((a) => <li>{a}</li>)}</ul>
+          </section>
+        )}
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>{isReplica ? 'More replica watches' : 'More original watches'}</h2>
+        <ProductGrid products={related} currencyLabel={settings.currencyLabel} />
+      </section>
+    )}
+  </div>
+
+  {/* Sticky order bar (Section 9.2) — mobile only, pure HTML/CSS */}
+  <div class="order-bar" role="region" aria-label="Order">
+    <span class="order-bar__price">{new Intl.NumberFormat('en-PK').format(product.price)}</span>
+    <span class="order-bar__cur">{settings.currencyLabel}</span>
+    {product.inStock ? (
+      <a class="btn btn-gold order-bar__btn" href={buildWhatsAppLink({
+        phone: settings.whatsappNumber,
+        storeName: settings.storeName,
+        productName: product.name,
+        type: product.type,
+        price: product.price,
+        currencyLabel: settings.currencyLabel,
+        url: canonical,
+      })} rel="noopener noreferrer">Order on WhatsApp</a>
+    ) : (
+      <span class="btn btn-disabled order-bar__btn" aria-disabled="true">Sold out</span>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .product-page { padding-top: var(--s-4); }
+  .product-layout { display: grid; gap: var(--s-6); }
+  @media (min-width: 900px) {
+    .product-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .buy { position: sticky; top: var(--s-4); }
+  }
+  .badges { display: flex; gap: var(--s-2); align-items: center; margin-bottom: var(--s-2); }
+  h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 var(--s-1); }
+  .brand-line { color: var(--silver-dim); margin: 0 0 var(--s-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+  .disclosure {
+    border: 1px solid var(--silver-border); background: var(--surface);
+    color: var(--silver); padding: var(--s-2) var(--s-3); border-radius: 8px;
+    font-size: 0.9rem; margin: var(--s-3) 0;
+  }
+  .tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
+  .tag--muted { border: 1px solid var(--silver-border); color: var(--silver-dim); }
+  .tag--soldout { background: #5a1f1f; color: #ffd9d9; }
+  .info-card { background: var(--surface); border: 1px solid var(--silver-border); border-radius: 10px; padding: var(--s-3) var(--s-4); margin-top: var(--s-4); }
+  .info-card__title { font-size: 0.95rem; margin: 0 0 var(--s-1); color: var(--gold); }
+  .info-card p { margin: var(--s-1) 0; font-size: 0.9rem; color: var(--text-dim); }
+  .policy-links { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: grid; gap: var(--s-1); }
+  .policy-links a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
+  .desc { margin-top: var(--s-4); color: var(--text-dim); line-height: 1.55; }
+  .accessories h2, .related h2 { font-size: 1.15rem; margin: var(--s-6) 0 var(--s-3); }
+  .accessories ul { padding-left: 1.2rem; color: var(--text-dim); }
+
+  /* Sticky order bar (9.2): fixed bottom, mobile only, solid surface */
+  .order-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    background: var(--surface);
+    border-top: 1px solid var(--silver-border);
+    padding: var(--s-2) var(--s-4);
+    padding-bottom: calc(var(--s-2) + env(safe-area-inset-bottom));
+    z-index: 50;
+  }
+  .order-bar__price { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
+  .order-bar__cur { color: var(--silver-dim); font-size: 0.8rem; margin-right: auto; }
+  .order-bar__btn { min-height: 44px; flex: 0 0 auto; }
+  @media (min-width: 900px) { .order-bar { display: none; } }
+</style>

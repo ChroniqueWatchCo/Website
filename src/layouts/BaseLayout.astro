@@ -26,7 +26,35 @@ const {
   jsonLd, path = Astro.url.pathname, hasStickyBar = false,
 } = Astro.props;
 
-const canonical = absoluteUrl(Astro.site, path);
+const canonical = absoluteUrl(String(Astro.site), path);
+
+/* Content report for scripts/validate-content.mjs (Section 14.2).
+   Every page writes the same file; it contains the full cached dataset. */
+if (!globalThis.__contentReportWritten) {
+  globalThis.__contentReportWritten = true;
+  try {
+    const fs = await import('node:fs');
+    const data = await import('../lib/data');
+    const [products, policiesFull, settingsAll] = await Promise.all([
+      data.getProducts(), data.getPolicies(), data.getSettings(),
+    ]);
+    void settingsAll;
+    const report = {
+      usingSampleData: data.usingSampleData(),
+      settings: { storeName: settings.storeName, whatsappNumber: settings.whatsappNumber },
+      products: products.map((p) => ({
+        name: p.name, slug: p.slug, type: p.type, price: p.price, oldPrice: p.oldPrice,
+        brand: p.brand, images: p.images.map((i) => ({ alt: i.alt, local: i.local })),
+      })),
+      policies: policiesFull.map((x) => ({ slug: x.slug, title: x.title, category: x.category })),
+    };
+    const outDir = new URL('../../dist/', import.meta.url);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(new URL('content-report.json', outDir), JSON.stringify(report, null, 2));
+  } catch {
+    /* build-time only; ignore in non-node contexts */
+  }
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -35,6 +63,7 @@ const canonical = absoluteUrl(Astro.site, path);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0b0d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/logo.jpeg" />
     <link rel="preconnect" href="https://cdn.sanity.io" />
     <Seo
       title={title}

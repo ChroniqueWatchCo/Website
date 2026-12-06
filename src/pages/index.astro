@@ -32,7 +32,7 @@ const heroImgAttrs = heroDesktop
   : null;
 
 const pageOg = settings.ogImage ? buildOg(settings.ogImage) : null;
-const canonical = absoluteUrl(Astro.site, '/');
+const canonical = absoluteUrl(String(Astro.site), "/");
 
 const orgJsonLd = {
   '@context': 'https://schema.org',

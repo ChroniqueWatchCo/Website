@@ -13,8 +13,8 @@ interface Props { settings: SiteSettings; }
 const { settings } = Astro.props;
 const waLink = buildGenericWhatsAppLink(settings.whatsappNumber, settings.storeName);
 
-// The logo file is optional: place your logo at public/logo.png (or change the
-// path below) and it will appear in the header + footer automatically.
+// The logo file is optional: place your logo at public/logo.png (or
+// change the path below) and it will appear in the header + footer automatically.
 const LOGO_SRC = '/logo.png';
 const hasLogoFile = existsSync(new URL(`../../public${LOGO_SRC}`, import.meta.url));
 ---

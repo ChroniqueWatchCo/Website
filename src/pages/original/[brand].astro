@@ -1,0 +1,52 @@
+---
+/** /original/[brand]/ — brand sub-collection (Section 8.5). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { getBrandsByType, getPolicies, getProductsByType, getSettings } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const type of ['original', 'replica'] as const) {
+    const brands = await getBrandsByType(type);
+    for (const b of brands) {
+      paths.push({ params: { brand: b.brand.slug }, props: { type, brand: b.brand } });
+    }
+  }
+  return paths;
+}
+
+const { type, brand } = Astro.props as { type: 'original' | 'replica'; brand: { name: string; slug: string } };
+const settings = await getSettings();
+const policies = await getPolicies();
+const all = await getProductsByType(type);
+const products = all.filter((p) => p.brand?.slug === brand.slug);
+
+const word = type === 'original' ? 'Original' : 'Replica';
+---
+<BaseLayout
+  settings={settings}
+  policies={policies}
+  title={`${brand.name} ${word} Watches (${products.length}) — ${settings.storeName}`}
+  description={`${word} ${brand.name} watches from ${settings.storeName}. Browse clear photos, then order on WhatsApp.`}
+  path={`/${type}/${brand.slug}/`}
+>
+  <div class="container">
+    <Breadcrumbs current={`${brand.name} ${word.toLowerCase()}`} />
+    <header class="head">
+      <p class="eyebrow">{word} collection</p>
+      <h1>{brand.name}</h1>
+      <p class="muted">
+        {products.length} {products.length === 1 ? 'watch' : 'watches'} · all labelled {word.toUpperCase()}.
+      </p>
+    </header>
+    <ProductGrid products={products} currencyLabel={settings.currencyLabel} eagerCount={2} />
+  </div>
+</BaseLayout>
+
+<style>
+  .container { padding: var(--s-6) var(--s-4); max-width: 1200px; margin: 0 auto; }
+  .head { margin: var(--s-4) 0 var(--s-6); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-size: 0.8rem; margin: 0 0 var(--s-1); }
+  h1 { margin: 0 0 var(--s-2); font-size: clamp(1.6rem, 4vw, 2.2rem); }
+</style>

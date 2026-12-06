@@ -122,7 +122,15 @@ export async function getProducts(): Promise<Product[]> {
         accessories: p.accessories ?? [],
         images: (p.images ?? []).map((img) => ({ ...img, local: undefined })),
       }));
-      guardProduction('products', Array.isArray(_products) && _products.length > 0);
+      // Empty dataset (fresh project, nothing published yet): fall back to sample
+      // data. In production this triggers the usingSampleData guard in
+      // validate-content, which fails the build with a clear "seed Sanity first"
+      // message instead of silently publishing an empty catalog.
+      if (_products.length === 0) {
+        _usingSampleData = true;
+        _products = await loadSampleProducts();
+        return _products;
+      }
       return _products;
     } catch (err) {
       if (IS_PRODUCTION) throw err;
@@ -166,7 +174,10 @@ export async function getPolicies(): Promise<PolicyPage[]> {
     try {
       const raw = await getClient().fetch<PolicyPage[]>(policyQuery);
       _policies = raw ?? [];
-      return _policies;
+      // Empty dataset (fresh project, nothing published yet): fall back to the
+      // placeholder policy pages instead of shipping a site with dead links.
+      if (_policies.length === 0 && !_usingSampleData) _usingSampleData = true;
+      if (_policies.length > 0) return _policies;
     } catch (err) {
       if (IS_PRODUCTION) throw err;
       console.warn('[data] Sanity unreachable in dev; using sample policies.', err);
