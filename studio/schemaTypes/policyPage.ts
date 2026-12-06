@@ -23,7 +23,7 @@ export const policyPage = defineType({
         list: [
           { title: 'General', value: 'general' },
           { title: 'Originals only', value: 'original' },
-          { title: 'Replicas only', value: 'replica' },
+          { title: 'Master Grade only', value: 'master-grade' },
         ],
         layout: 'radio',
       },
@@ -33,6 +33,7 @@ export const policyPage = defineType({
     defineField({
       name: 'body',
       type: 'array',
+      validation: (Rule) => Rule.required().min(1),
       of: [
         {
           type: 'block',
@@ -50,7 +51,22 @@ export const policyPage = defineType({
               { title: 'Bold', value: 'strong' },
               { title: 'Italic', value: 'em' },
             ],
-            annotations: [{ type: 'link' }],
+            annotations: [
+              {
+                name: 'link',
+                title: 'Link',
+                type: 'object',
+                fields: [
+                  defineField({
+                    name: 'href',
+                    title: 'URL',
+                    type: 'url',
+                    validation: (Rule) => Rule.required(),
+                  }),
+                  defineField({ name: 'text', title: 'Link text', type: 'string' }),
+                ],
+              },
+            ],
           },
         },
       ],

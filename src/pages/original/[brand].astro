@@ -6,30 +6,24 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import { getBrandsByType, getPolicies, getProductsByType, getSettings } from '../../lib/data';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const type of ['original', 'replica'] as const) {
-    const brands = await getBrandsByType(type);
-    for (const b of brands) {
-      paths.push({ params: { brand: b.brand.slug }, props: { type, brand: b.brand } });
-    }
-  }
-  return paths;
+  const brands = await getBrandsByType('original');
+  return brands.map((b) => ({ params: { brand: b.brand.slug }, props: { brand: b.brand } }));
 }
 
-const { type, brand } = Astro.props as { type: 'original' | 'replica'; brand: { name: string; slug: string } };
+const { brand } = Astro.props as { brand: { name: string; slug: string } };
 const settings = await getSettings();
 const policies = await getPolicies();
-const all = await getProductsByType(type);
+const all = await getProductsByType('original');
 const products = all.filter((p) => p.brand?.slug === brand.slug);
 
-const word = type === 'original' ? 'Original' : 'Replica';
+const word = 'Original';
 ---
 <BaseLayout
   settings={settings}
   policies={policies}
   title={`${brand.name} ${word} Watches (${products.length}) — ${settings.storeName}`}
   description={`${word} ${brand.name} watches from ${settings.storeName}. Browse clear photos, then order on WhatsApp.`}
-  path={`/${type}/${brand.slug}/`}
+  path={`/original/${brand.slug}/`}
 >
   <div class="container">
     <Breadcrumbs current={`${brand.name} ${word.toLowerCase()}`} />

@@ -1,5 +1,5 @@
 ---
-/** Footer (Section 8.11): policy links grouped General / Original / Replica, contact, socials. */
+/** Footer (Section 8.11): policy links grouped General / Original / Master Grade, contact, socials. */
 import type { PolicyPage, SiteSettings } from '../lib/types';
 import { buildGenericWhatsAppLink } from '../lib/whatsapp';
 import { existsSync } from 'node:fs';
@@ -55,10 +55,10 @@ const socials = [
       </ul>
     </nav>
 
-    <nav aria-label="Replica watch policies">
-      <h2 class="footer__h">Replica watches</h2>
+    <nav aria-label="Master Grade watch policies">
+      <h2 class="footer__h">Master Grade watches</h2>
       <ul>
-        {group('replica').map((p) => <li><a href={`/policies/${p.slug}/`} data-astro-prefetch="tap">{p.title}</a></li>)}
+        {group('master-grade').map((p) => <li><a href={`/policies/${p.slug}/`} data-astro-prefetch="tap">{p.title}</a></li>)}
       </ul>
     </nav>
   </div>
@@ -71,7 +71,6 @@ const socials = [
         ))}
       </ul>
     )}
-    <p class="muted replica-note">{settings.footerReplicaNote}</p>
     <p class="muted">© {new Date().getFullYear()} {settings.storeName}. All rights reserved.</p>
   </div>
 </footer>
@@ -119,5 +118,4 @@ const socials = [
   }
   .socials { display: flex; gap: var(--s-4); margin-bottom: var(--s-3); flex-wrap: wrap; }
   .socials li { margin: 0; }
-  .replica-note { margin-bottom: var(--s-2); }
 </style>

@@ -14,5 +14,36 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [structureTool({ structure: schemaStructure }), visionTool()],
-  schema: { types: schemaTypes },
+  schema: {
+    types: schemaTypes,
+    templates: (prev) => [
+      ...prev,
+      {
+        id: 'product-original',
+        title: 'Original watch',
+        schemaType: 'product',
+        value: {
+          _type: 'product',
+          type: 'original',
+          chronograph: false,
+          condition: 'new',
+          inStock: true,
+          featured: false,
+        },
+      },
+      {
+        id: 'product-master-grade',
+        title: 'Master Grade watch',
+        schemaType: 'product',
+        value: {
+          _type: 'product',
+          type: 'master-grade',
+          chronograph: false,
+          condition: 'new',
+          inStock: true,
+          featured: false,
+        },
+      },
+    ],
+  },
 });

@@ -22,7 +22,7 @@
 
 A fast, dark-themed online catalogue for a watch shop owned by the human's friend.
 
-- **Sells two product types:** **Original** watches and **Replica** watches. The two are always clearly and honestly labelled (Section 2).
+- **Sells two product types:** **Original** watches and **Master Grade** watches. The two are always clearly labelled (Section 2).
 - **No online payments, no cart, no accounts.** Customers browse, open a product page, and tap **Order on WhatsApp**, which opens a WhatsApp chat with the shop's number and a pre-filled message about that exact watch.
 - **Not Shopify.** The site is a static site (pre-built HTML) so it loads instantly. Product data is managed by the shop owner in **Sanity CMS**; hosting is on **Netlify**.
 - **Research phase is finished; this is the build phase.**
@@ -38,27 +38,25 @@ Dark theme using a mix of **black, gold and silver** (Section 7).
 
 ---
 
-## 2. BUSINESS RULES: ORIGINAL vs REPLICA (HONEST LABELLING)
+## 2. BUSINESS RULES: ORIGINAL vs MASTER GRADE
 
-The human confirmed the categories will be made clear in every product. Build this into the structure so it cannot be forgotten:
+Build the two product categories into the structure so they cannot be forgotten:
 
-1. **Two top-level categories:** `Original` and `Replica` appear in the main navigation and have their own collection pages and brand sub-pages.
-2. **Every product has a required `type` field** with exactly two allowed values: `original` or `replica`. The CMS must not allow publishing a product without it (required dropdown, no default).
+1. **Two top-level categories:** `Original` and `Master Grade` appear in the main navigation and have their own collection pages and brand sub-pages.
+2. **Every product has a required `type` field** with exactly two allowed values: `original` or `master-grade`. The CMS must not allow publishing a product without it (required dropdown, no default).
 3. **Badge on every product card and every product page.**
    - Original badge: solid gold background, black text, text `ORIGINAL`.
-   - Replica badge: transparent background, silver 1px border, silver text, text `REPLICA`.
-4. **Replica disclosure line** shown near the price on every Replica product page and in the WhatsApp message: *"Replica watch — not made or endorsed by the brand."* (Text lives in Site Settings so the owner can edit the wording, but the line itself cannot be removed from replica pages.)
-5. **Separate policies per type:** warranty, returns/exchange and any other terms are separate documents for Original and Replica, because they normally differ. Policy links on a product page must point to the correct type's policy.
-6. **Never use "100% authentic", "authentic guarantee", "genuine" or similar claims on Replica products or in site-wide text** that would apply to Replicas. Trust-strip items and any "authenticity" wording must either be per-type or be written so they are true for both (e.g. "Clear photos of the exact watch", "Order confirmation on WhatsApp"). Trust items are editable by the owner in the CMS; do not hard-code authenticity claims.
-7. **Do not use brand logos** in the site design. Brand names appear as plain text only (product titles, brand filter tiles drawn as text/wordmark tiles in our own style). Brand photos/logos are not to be downloaded or hot-linked.
-8. The Original/Replica **filters, URLs, page titles and meta descriptions** must reflect the type (e.g. `/replica/` page title includes "Replica Watches").
-9. **[Note to the human, include in README]**: selling replicas that carry another brand's name or marks can create legal and platform (Instagram/Meta, ads) risks. The owner is responsible for compliance in their country. The site's honest labelling is a minimum, not legal advice.
+   - Master Grade badge: transparent background, silver 1px border, silver text, text `MASTER GRADE`.
+4. **Separate policies per type:** warranty, returns/exchange and any other terms are separate documents for Original and Master Grade. Policy links on a product page must point to the correct type's policy.
+5. Product descriptions and trust-strip items must use owner-provided facts and avoid unsupported claims.
+6. **Do not use brand logos** in the site design. Brand names appear as plain text only (product titles, brand filter tiles drawn as text/wordmark tiles in our own style). Brand photos/logos are not to be downloaded or hot-linked.
+7. The Original/Master Grade **filters, URLs, page titles and meta descriptions** must reflect the type (e.g. `/master-grade/` page title includes "Master Grade Watches").
 
 ---
 
 ## 3. REFERENCE SITE ANALYSIS (what we learned)
 
-Reference: `visionairebrandstore.live` — a Shopify store selling **only authentic** "factory leftover" and pre-owned watches in PKR. It does NOT sell replicas, and its "100% Authentic" claims must NOT be reused for our site.
+Reference: `visionairebrandstore.live` — a Shopify store selling "factory leftover" and pre-owned watches in PKR. Its category structure differs from ours, and its "100% Authentic" claims must NOT be reused for our site.
 
 ### 3.1 Structure observed
 
@@ -194,7 +192,7 @@ SITE_URL=https://REPLACE_ME.netlify.app   # used for canonical URLs and WhatsApp
 │  └─ pages/
 │     ├─ index.astro
 │     ├─ original/index.astro        original/[brand].astro
-│     ├─ replica/index.astro         replica/[brand].astro
+│     ├─ master-grade/index.astro    master-grade/[brand].astro
 │     ├─ watch/[slug].astro
 │     ├─ policies/[slug].astro
 │     ├─ contact.astro
@@ -217,7 +215,7 @@ SITE_URL=https://REPLACE_ME.netlify.app   # used for canonical URLs and WhatsApp
   --surface-2: #1b1b21;  /* raised/hover surface */
   --border:    #2a2a30;  /* thin dividers and card outlines */
   --text:      #e8e9ec;  /* primary text */
-  --silver:    #c9ccd1;  /* body/secondary text, replica badge */
+  --silver:    #c9ccd1;  /* body/secondary text, Master Grade badge */
   --silver-muted: #9a9ea6;/* captions, meta */
   --gold:      #c9a24b;  /* accent: prices, key buttons, original badge */
   --gold-hover:#e0bf6a;
@@ -230,7 +228,7 @@ SITE_URL=https://REPLACE_ME.netlify.app   # used for canonical URLs and WhatsApp
 
 ### 7.2 Colour usage rules
 - Use gold **sparingly** (prices, primary buttons, original badge, small accents, focus ring). If everything is gold nothing stands out.
-- **Original badge** = solid gold. **Replica badge** = silver outline.
+- **Original badge** = solid gold. **Master Grade badge** = silver outline.
 - **Order on WhatsApp** button = gold fill with black text (premium look). Do not use heavy green.
 - Silver for secondary text and thin lines. Keep contrast at WCAG AA or better (all token pairs above already pass on `--bg`/`--surface`; keep it that way).
 - No gradients with large blur areas, no neon, no glow effects.
@@ -271,18 +269,18 @@ Single line, text from Site Settings (e.g. delivery or payment note). Hidden if 
 
 ### 8.3 Header
 - Left: logo or text wordmark (store name) linking to `/`.
-- Navigation: **Original**, **Replica**, **Contact**. (Brand access is via the type pages, Section 8.5.)
+- Navigation: **Original**, **Master Grade**, **Contact**. (Brand access is via the type pages, Section 8.5.)
 - **Mobile:** hamburger menu implemented with a CSS-only `<details>`/checkbox pattern or ≤ 1 KB of vanilla JS. Menu is a full-width panel; closing on link tap. No JS framework.
 - **WhatsApp icon-link** in the header (inline SVG, a `wa.me` link to the shop number without product text) for quick contact.
 - Header is **not sticky on mobile** (saves screen space and avoids repaint cost); on desktop, sticky is allowed with no blur effects.
 
 ### 8.4 Home page (`/`)
 Sections in order:
-1. **Hero** — a single still image (from Site Settings, 16:9 desktop and a separate portrait/square crop for mobile via `<picture>`), headline, short sub-line, and two buttons: **Shop Original** and **Shop Replica**. Hero image is the LCP element: `loading="eager"`, `fetchpriority="high"`, explicit width/height, ≤ 60 KB on mobile. No video.
-2. **Two large category tiles:** Original and Replica (image + label + count of watches).
+1. **Hero** — a single still image (from Site Settings, 16:9 desktop and a separate portrait/square crop for mobile via `<picture>`), headline, short sub-line, and two buttons: **Shop Original** and **Shop Master Grade**. Hero image is the LCP element: `loading="eager"`, `fetchpriority="high"`, explicit width/height, ≤ 60 KB on mobile. No video.
+2. **Two large category tiles:** Original and Master Grade (image + label + count of watches).
 3. **Trust strip** — a static list of 3–5 short items editable in Site Settings (e.g. "Order on WhatsApp", "Clear photos of the exact watch", "Delivery across the country"). No marquee/scrolling. Only true statements.
-4. **Brand tiles** — text/wordmark tiles (our own style, no logos) linking to brand pages; split under Original and Replica headings or show a combined list with a type toggle implemented as two links.
-5. **Best sellers** (products with `featured = true`), max 8, grid. Separate rows for Original and Replica.
+4. **Brand tiles** — text/wordmark tiles (our own style, no logos) linking to brand pages; split under Original and Master Grade headings or show a combined list with a type toggle implemented as two links.
+5. **Best sellers** (products with `featured = true`), max 8, grid. Separate rows for Original and Master Grade.
 6. **New arrivals** — latest 8 by `_createdAt`.
 7. **How ordering works** — 3 steps: (1) Pick a watch, (2) Tap **Order on WhatsApp**, (3) Confirm details and payment terms with the shop. Uses the payment-terms text from Site Settings.
 8. Footer.
@@ -290,8 +288,8 @@ Sections in order:
 Below-the-fold sections use `content-visibility: auto; contain-intrinsic-size: 1px 600px;` so the browser skips their rendering work until needed.
 
 ### 8.5 Collection pages
-- `/original/` and `/replica/`: heading, short intro, filter bar, product grid.
-- `/original/[brand]/` and `/replica/[brand]/`: statically generated for each brand that has ≥ 1 product of that type.
+- `/original/` and `/master-grade/`: heading, short intro, filter bar, product grid.
+- `/original/[brand]/` and `/master-grade/[brand]/`: statically generated for each brand that has ≥ 1 product of that type.
 - **Filters** (movement: Automatic / Quartz; Chronograph; Men / Women / Unisex; In stock; Pre-owned for originals): a tiny vanilla JS script (≤ 2 KB gzipped) toggles `hidden` on cards using `data-*` attributes. Filters must work without layout shift. If JS fails, all products still show (progressive enhancement).
 - **Sorting:** newest (default), price low→high, price high→low, using the same tiny script (DOM reorder with `requestAnimationFrame`; no re-render of images).
 - **No pagination/infinite scroll while a type has ≤ 60 products.** If it grows past 60, add static pagination (`/original/page/2/`), not infinite scroll.
@@ -307,23 +305,23 @@ Below-the-fold sections use `content-visibility: auto; contain-intrinsic-size: 1
 ### 8.7 Product page (`/watch/[slug]/`) — see Section 9 for details
 
 ### 8.8 Policy pages (`/policies/[slug]/`)
-Rendered from the `policyPage` documents (Portable Text → semantic HTML with a small renderer). Each has a `type` (`general`, `original`, `replica`). Footer groups links: General, Original watches, Replica watches. Expected pages (create with clearly marked placeholder text **for the owner to replace**, never invented legal claims): About us, Shipping & delivery, Returns & exchange (Original), Returns & exchange (Replica), Warranty (Original), Warranty (Replica), Payment terms, Terms & conditions, Privacy policy, FAQs.
+Rendered from the `policyPage` documents (Portable Text → semantic HTML with a small renderer). Each has a `type` (`general`, `original`, `master-grade`). Footer groups links: General, Original watches, Master Grade watches. Expected pages (create with clearly marked placeholder text **for the owner to replace**, never invented legal claims): About us, Shipping & delivery, Returns & exchange (Original), Returns & exchange (Master Grade), Warranty (Original), Warranty (Master Grade), Payment terms, Terms & conditions, Privacy policy, FAQs.
 
 ### 8.9 Contact page (`/contact/`)
 Store name, WhatsApp button (generic message), phone, email, address/hours if provided, social links. **No contact form** (it would need a backend; WhatsApp is the contact channel).
 
 ### 8.10 404 page
-Branded, dark, links to Original, Replica and home.
+Branded, dark, links to Original, Master Grade and home.
 
 ### 8.11 Footer
-Policy links grouped as above, contact info, social links (only those with values), copyright line with store name. Plus the replica disclosure sentence once: "Replica watches are not made or endorsed by the brands they resemble." (editable in Site Settings).
+Policy links grouped as above, contact info, social links (only those with values), and a copyright line with store name.
 
 ---
 
 ## 9. PRODUCT PAGE AND WHATSAPP ORDERING (CORE FEATURE)
 
 ### 9.1 Layout (mobile first, one column; two columns ≥ 900px)
-1. Breadcrumbs: Home › Original/Replica › Brand › Product.
+1. Breadcrumbs: Home › Original/Master Grade › Brand › Product.
 2. **Gallery:**
    - Mobile: horizontally swipeable using **CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), with small dot indicators (CSS or ≤ 1 KB JS). No JS carousel library.
    - First image: `loading="eager"`, `fetchpriority="high"` (this is the LCP element). Other images: `loading="lazy"`.
@@ -333,7 +331,7 @@ Policy links grouped as above, contact info, social links (only those with value
 4. **H1** product name.
 5. **Price block:** current price (gold), old price struck through, discount %.
 6. **Stock status:** In stock / Sold out.
-7. **Replica disclosure line** (replica products only, Section 2.4).
+7. Category badge (Original or Master Grade).
 8. **Primary button: ORDER ON WHATSAPP** (below).
 9. Short description.
 10. **Key specs** table (label/value rows from the product's `specs`), movement, case size, etc.
@@ -355,13 +353,13 @@ export function buildWhatsAppLink(opts: {
   phone: string;       // digits only, international format, from Site Settings
   storeName: string;
   productName: string;
-  type: 'original' | 'replica';
+  type: 'original' | 'master-grade';
   price: number;
   currencyLabel: string; // e.g. "Rs."
   url: string;         // absolute product URL using SITE_URL
 }) {
   const digits = opts.phone.replace(/\D/g, '');
-  const typeLabel = opts.type === 'original' ? 'Original' : 'Replica';
+  const typeLabel = opts.type === 'original' ? 'Original' : 'Master Grade';
   const msg =
 `Hi ${opts.storeName}, I want to order this watch:
 • ${opts.productName}
@@ -379,7 +377,7 @@ Please confirm availability.`;
 - **Test inside the Instagram in-app browser** (traffic arrives from "link in bio") and mobile Chrome/Safari that the link opens WhatsApp correctly.
 
 ### 9.4 Structured data
-JSON-LD `Product` on each product page (name, image, brand, `offers` with `price`, `priceCurrency`, `availability` = InStock/OutOfStock, `url`). Do **not** include `aggregateRating` or `review` (no real reviews). For replica products, do not describe the item as genuine.
+JSON-LD `Product` on each product page (name, image, brand, `offers` with `price`, `priceCurrency`, `availability` = InStock/OutOfStock, `url`). Do **not** include `aggregateRating` or `review` (no real reviews). Product claims must be supported by owner-provided details.
 
 ---
 
@@ -398,7 +396,7 @@ JSON-LD `Product` on each product page (name, image, brand, `offers` with `price
 |---|---|---|
 | `name` | string | required, max 100 |
 | `slug` | slug (from name) | required, unique |
-| `type` | string (radio/dropdown): `original` / `replica` | **required, NO default value** |
+| `type` | string (radio/dropdown): `original` / `master-grade` | **required, NO default value** |
 | `brand` | reference → `brand` | required |
 | `gender` | string: `men` / `women` / `unisex` | required |
 | `movement` | string: `automatic` / `quartz` / `manual` | required |
@@ -415,7 +413,7 @@ JSON-LD `Product` on each product page (name, image, brand, `offers` with `price
 | `paymentNoteOverride` | string | optional |
 | `sortOrder` | number | optional (lower = first) |
 
-Studio preview in lists: product image + name + a visible `ORIGINAL`/`REPLICA` subtitle + price. Allow list sorting by newest. The `type` field description should say: "Choose honestly. Replica products must be labelled Replica."
+Studio preview in lists: product image + name + a visible `ORIGINAL`/`MASTER GRADE` subtitle + price. Allow list sorting by newest.
 
 **`brand`**: `name` (required), `slug`, optional `image` (owner's own brand tile photo, optional). No logos required.
 
@@ -427,18 +425,17 @@ Studio preview in lists: product image + name + a visible `ORIGINAL`/`REPLICA` s
 - `heroImage` (desktop) + `heroImageMobile` (optional), `heroHeadline`, `heroSubline`
 - `trustItems` (array of short strings, 3–5)
 - `paymentTerms` (text), `deliveryNote` (text)
-- `replicaDisclosure` (text, default: "Replica watch — not made or endorsed by the brand.")
 - `contactPhone`, `contactEmail`, `address`, `openingHours` (optional)
 - `instagramUrl`, `facebookUrl`, `tiktokUrl`, `youtubeUrl` (optional URLs)
 - `seoTitle`, `seoDescription`, `ogImage`
 
-**`policyPage`**: `title`, `slug`, `category` (`general` / `original` / `replica`), `body` (Portable Text: headings H2/H3, paragraphs, bullet and numbered lists, links, bold/italic only), `sortOrder`.
+**`policyPage`**: `title`, `slug`, `category` (`general` / `original` / `master-grade`), `body` (Portable Text: headings H2/H3, paragraphs, bullet and numbered lists, links, bold/italic only), `sortOrder`.
 
 ### 10.3 Studio structure
-Left menu: **Products → Original**, **Products → Replica**, **All products**, **Brands**, **Site settings** (singleton), **Policy pages**. Keep the Studio minimal: no unused plugins.
+Left menu: **Products → Original**, **Products → Master Grade**, **All products**, **Brands**, **Site settings** (singleton), **Policy pages**. Keep the Studio minimal: no unused plugins.
 
 ### 10.4 What the owner can do (must all work)
-- Add a new watch (fill the form, upload photos, choose Original/Replica, **Publish**).
+- Add a new watch (fill the form, upload photos, choose Original or Master Grade, **Publish**).
 - Edit price, description, photos.
 - Mark **sold out** (toggle `inStock`) — page stays, order button disabled.
 - Remove a watch (delete or unpublish).
@@ -556,11 +553,10 @@ Use a cookie-less, tiny script (e.g. Cloudflare Web Analytics or Plausible), `de
 1. **Atomic deploys:** Netlify only publishes a build if it fully succeeds. Any failure (bad data, Sanity outage, validation error) leaves the previous version live.
 2. **Content validation at build time (`scripts/validate-content.mjs`)** — fail the build with a clear message listing the offending documents if any of the following are true:
    - A product is missing `type`, `price`, `slug`, `brand`, at least one image, or image alt text.
-   - `type` is not exactly `original` or `replica`.
+   - `type` is not exactly `original` or `master-grade`.
    - Duplicate slugs.
    - `oldPrice` ≤ `price`.
    - Missing/invalid WhatsApp number or store name in Site Settings.
-   - A replica product page would render without the disclosure line.
    - A product references a brand that does not exist.
    - Sample data detected in a production build.
 3. **Reproducible builds:** exact dependency versions, committed lockfile, `.nvmrc`, `NODE_VERSION` in `netlify.toml`, `npm ci` in CI/Netlify.
@@ -644,7 +640,7 @@ Do not point the real domain at the site, and do not share the link publicly, un
 
 ## 16. SEO AND SHARING
 
-- Unique `<title>` and meta description per page (product: "{Name} — {Original|Replica} | {Store}").
+- Unique `<title>` and meta description per page (product: "{Name} — {Original|Master Grade} | {Store}").
 - Canonical URL, Open Graph + Twitter card tags (OG image = the product's main image at 1200×630 crop; fallback = Site Settings `ogImage`).
 - `@astrojs/sitemap` (generates `sitemap-index.xml`), `robots.txt` referencing it.
 - Semantic headings: one H1 per page.
@@ -658,7 +654,7 @@ Do not point the real domain at the site, and do not share the link publicly, un
 
 - Semantic HTML, landmarks, visible focus (gold 2px outline with offset), keyboard operable menu/gallery/filters.
 - Every image has meaningful `alt` (product name + dial/colour); decorative images `alt=""`.
-- Contrast ≥ WCAG AA. Never rely on colour alone (badges also contain the words ORIGINAL/REPLICA, sold-out has text).
+- Contrast ≥ WCAG AA. Never rely on colour alone (badges also contain the words ORIGINAL/MASTER GRADE, sold-out has text).
 - Tap targets ≥ 44px; font size ≥ 16px for inputs/buttons text (prevents iOS zoom).
 - `prefers-reduced-motion` respected.
 - Support up to 200% zoom without horizontal scrolling; no horizontal page scroll at any width ≥ 320px.
@@ -670,7 +666,7 @@ Do not point the real domain at the site, and do not share the link publicly, un
 
 ### 18.1 Generate `docs/OWNER-GUIDE.md` (plain English, screenshots optional) covering
 1. How to log in to the Studio.
-2. How to add a watch (field by field, including choosing **Original** or **Replica** honestly).
+2. How to add a watch (field by field, including choosing **Original** or **Master Grade**).
 3. How to upload photos and write alt text.
 4. How to mark a watch sold out / back in stock.
 5. How to change a price or add a discount (set old price).
@@ -702,8 +698,8 @@ Setup, env vars, scripts, how the data layer works, how to deploy, how to roll b
 - Prices format: `Rs. 132,850` via `toLocaleString('en-PK')` (currency label from Site Settings).
 - Discount % computed at build time: `Math.round((1 - price/oldPrice) * 100)`.
 - Never write claims the owner has not provided (warranty duration, "2 years", "free delivery", "7-day return", etc.). Use the owner's text from Site Settings/policies, or a `REPLACE_ME` placeholder.
-- Do not call replicas "authentic", "genuine", "original", "Swiss made" or "factory leftover". Do not call originals "replica".
-- Calls to action: "Order on WhatsApp", "Shop Original", "Shop Replica".
+- Keep all product claims accurate and based on details provided by the owner.
+- Calls to action: "Order on WhatsApp", "Shop Original", "Shop Master Grade".
 
 ---
 
@@ -720,8 +716,8 @@ Setup, env vars, scripts, how the data layer works, how to deploy, how to roll b
 
 ### Phase 3 — Components and pages
 - `TypeBadge`, `Price`, `ProductCard`, `ProductGrid`, `TrustStrip`, `BrandTiles`, `Gallery`, `Specs`, `OrderButton`.
-- Pages: home, `/original/`, `/replica/`, brand pages, `/watch/[slug]/`, policies, contact, 404.
-- **Accept:** every page works on mobile and desktop; Original/Replica labels visible everywhere (Section 2); WhatsApp links open a chat with the correct pre-filled text; sticky order bar works; sold-out state works; filters/sorting work and fall back gracefully without JS.
+- Pages: home, `/original/`, `/master-grade/`, brand pages, `/watch/[slug]/`, policies, contact, 404.
+- **Accept:** every page works on mobile and desktop; Original/Master Grade labels visible everywhere (Section 2); WhatsApp links open a chat with the correct pre-filled text; sticky order bar works; sold-out state works; filters/sorting work and fall back gracefully without JS.
 
 ### Phase 4 — Performance pass
 - Implement budgets and `check-budget.mjs`, LCP image handling, `content-visibility`, prefetch `tap`, remove any unused CSS/JS.
@@ -752,7 +748,7 @@ Setup, env vars, scripts, how the data layer works, how to deploy, how to roll b
 - [ ] No third-party requests in the network panel except images from `cdn.sanity.io`.
 
 **Function**
-- [ ] Original and Replica are clearly labelled on cards, product pages, page titles, WhatsApp messages; the replica disclosure shows on every replica product.
+- [ ] Original and Master Grade are clearly labelled on cards, product pages, page titles and WhatsApp messages.
 - [ ] **Order on WhatsApp** opens the right number with the right product text in: Android Chrome, iOS Safari, **Instagram in-app browser**, desktop (WhatsApp Web).
 - [ ] Sold-out products cannot be ordered; "Ask about similar" works.
 - [ ] Filters/sorting work; page still usable with JS disabled.
@@ -778,7 +774,7 @@ Setup, env vars, scripts, how the data layer works, how to deploy, how to roll b
 
 **DO**
 - Static pages, tiny JS, system fonts, small responsive AVIF/WebP images with explicit dimensions.
-- Required Original/Replica field, badges everywhere, per-type policies.
+- Required Original/Master Grade field, badges everywhere, per-type policies.
 - Pre-filled WhatsApp message, number only in Site Settings.
 - Fail the build on bad content; keep the previous deploy live.
 - Test on a real mid-range phone and inside Instagram's browser.
@@ -802,7 +798,7 @@ Setup, env vars, scripts, how the data layer works, how to deploy, how to roll b
 3. Final WhatsApp number — needed.
 4. Domain name and who owns the Netlify/Sanity/GitHub accounts — needed.
 5. Whether a custom heading font is wanted (default: none, system fonts).
-6. Policy texts (warranty, returns, payment/advance terms, delivery) for Original and Replica — owner must write/approve.
+6. Policy texts (warranty, returns, payment/advance terms, delivery) for Original and Master Grade — owner must write/approve.
 7. Social profile URLs — optional.
 8. Expected catalogue size at launch and growth (design supports up to ~60 products per type without pagination; plan pagination beyond that).
 

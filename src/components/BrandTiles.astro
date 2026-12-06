@@ -2,7 +2,7 @@
 /** Brand tiles (Section 8.4.4): text/wordmark tiles, no logos, per type. */
 import type { BrandInType } from '../lib/data';
 
-interface Props { brands: BrandInType[]; type: 'original' | 'replica'; }
+interface Props { brands: BrandInType[]; type: 'original' | 'master-grade'; }
 const { brands, type } = Astro.props;
 ---
 {brands.length > 0 && (

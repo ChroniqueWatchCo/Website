@@ -9,7 +9,6 @@ export const siteSettings = defineType({
     _type: 'siteSettings',
     storeName: 'Chronique Watch Co.',
     currencyLabel: 'Rs.',
-    replicaDisclosure: 'Replica watch — not made or endorsed by the brand.',
   }),
   fields: [
     defineField({
@@ -74,12 +73,6 @@ export const siteSettings = defineType({
       name: 'deliveryNote',
       type: 'text',
       rows: 3,
-    }),
-    defineField({
-      name: 'replicaDisclosure',
-      type: 'text',
-      rows: 2,
-      initialValue: 'Replica watch — not made or endorsed by the brand.',
     }),
     defineField({ name: 'contactPhone', type: 'string' }),
     defineField({ name: 'contactEmail', type: 'email' }),

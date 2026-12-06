@@ -56,8 +56,8 @@ const seenSlugs = new Map();
 for (const p of products) {
   const at = `Product "${p.name || p.slug || '(unnamed)'}"`;
 
-  if (p.type !== 'original' && p.type !== 'replica') {
-    warn(`${at}: type must be exactly "original" or "replica" (got "${p.type}").`);
+  if (p.type !== 'original' && p.type !== 'master-grade') {
+    warn(`${at}: type must be exactly "original" or "master-grade" (got "${p.type}").`);
   }
   if (!p.slug) warn(`${at}: missing slug.`);
   if (typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price <= 0) {
@@ -99,8 +99,19 @@ if (IS_PRODUCTION && report.usingSampleData) {
 /* ---------------- Policies referenced by product pages ---------------- */
 const policies = report.policies ?? [];
 const policySlugs = new Set(policies.map((x) => x.slug));
-for (const needed of ['warranty-original', 'returns-original', 'warranty-replica', 'returns-replica']) {
-  if (!policySlugs.has(needed)) warn(`Policy page "${needed}" is missing — product pages link to it.`);
+for (const needed of [
+  'about',
+  'shipping',
+  'payment-terms',
+  'terms',
+  'privacy',
+  'faqs',
+  'warranty-original',
+  'returns-original',
+  'warranty-master-grade',
+  'returns-master-grade',
+]) {
+  if (!policySlugs.has(needed)) warn(`Policy page "${needed}" is missing — the site requires this slug.`);
 }
 
 /* ---------------- Result ---------------- */

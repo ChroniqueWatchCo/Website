@@ -15,7 +15,7 @@ export const IS_PRODUCTION = process.env.CONTEXT === 'production' || process.env
 /* ------------------------------------------------------------------ */
 
 interface RawSample {
-  id: string; name: string; slug: string; type: 'original' | 'replica';
+  id: string; name: string; slug: string; type: 'original' | 'master-grade';
   brand: Brand; gender: 'men' | 'women' | 'unisex'; movement: 'automatic' | 'quartz' | 'manual';
   chronograph: boolean; condition: 'new' | 'pre-owned'; price: number; oldPrice?: number;
   images: { local: string; alt: string }[]; shortDescription?: string;
@@ -43,25 +43,23 @@ async function loadSampleProducts(): Promise<Product[]> {
 function sampleSettings(): SiteSettings {
   return {
     storeName: 'Chronique Watch Co.',
-    tagline: 'Original and honestly-labelled replica watches.',
+    tagline: 'Original and Master Grade watches.',
     whatsappNumber: 'REPLACE_ME_WHATSAPP',
     currencyLabel: 'Rs.',
     announcement: 'Sample data — configure Site Settings in the CMS before launch.',
     heroHeadline: 'Timepieces worth talking about',
-    heroSubline: 'Browse original and replica watches, then order in one tap on WhatsApp.',
+    heroSubline: 'Browse Original and Master Grade watches, then order in one tap on WhatsApp.',
     heroImage: { assetId: '', local: '/placeholders/hero-desktop.svg', alt: '', width: 1600, height: 900 },
     heroImageMobile: { assetId: '', local: '/placeholders/hero-mobile.svg', alt: '', width: 900, height: 1200 },
     trustItems: [
       'Order confirmation on WhatsApp',
       'Clear photos of the exact watch',
-      'Originals and replicas always labelled',
+      'Original and Master Grade watches',
     ],
     paymentTerms: 'REPLACE_ME: advance payment terms (owner to provide, per type if they differ).',
     deliveryNote: 'REPLACE_ME: delivery note (owner to provide).',
-    replicaDisclosure: 'Replica watch — not made or endorsed by the brand.',
-    footerReplicaNote: 'Replica watches are not made or endorsed by the brands they resemble.',
-    seoTitle: 'Chronique Watch Co. — Original & Replica Watches',
-    seoDescription: 'Browse original and clearly-labelled replica watches. Order on WhatsApp.',
+    seoTitle: 'Chronique Watch Co. — Original & Master Grade Watches',
+    seoDescription: 'Browse Original and Master Grade watches. Order on WhatsApp.',
     ogImage: { assetId: '', local: '/placeholders/og-default.svg', alt: '', width: 1200, height: 630 },
   };
 }
@@ -82,8 +80,8 @@ function samplePolicies(): PolicyPage[] {
     mk('FAQs', 'faqs', 'general', 6),
     mk('Warranty (Original watches)', 'warranty-original', 'original', 7),
     mk('Returns & exchange (Original watches)', 'returns-original', 'original', 8),
-    mk('Warranty (Replica watches)', 'warranty-replica', 'replica', 9),
-    mk('Returns & exchange (Replica watches)', 'returns-replica', 'replica', 10),
+    mk('Warranty (Master Grade watches)', 'warranty-master-grade', 'master-grade', 9),
+    mk('Returns & exchange (Master Grade watches)', 'returns-master-grade', 'master-grade', 10),
   ];
 }
 
@@ -152,8 +150,6 @@ export async function getSettings(): Promise<SiteSettings> {
           ...raw,
           currencyLabel: raw.currencyLabel || 'Rs.',
           trustItems: (raw.trustItems ?? []).map((t) => (typeof t === 'string' ? t : t.text)).filter(Boolean),
-          replicaDisclosure: raw.replicaDisclosure || 'Replica watch — not made or endorsed by the brand.',
-          footerReplicaNote: raw.footerReplicaNote || 'Replica watches are not made or endorsed by the brands they resemble.',
         };
         return _settings;
       }
@@ -173,11 +169,27 @@ export async function getPolicies(): Promise<PolicyPage[]> {
   if (sanityEnabled()) {
     try {
       const raw = await getClient().fetch<PolicyPage[]>(policyQuery);
-      _policies = raw ?? [];
+      const policies = (raw ?? []).map((policy) => ({
+        ...policy,
+        body: policy.body ?? [],
+      }));
       // Empty dataset (fresh project, nothing published yet): fall back to the
       // placeholder policy pages instead of shipping a site with dead links.
-      if (_policies.length === 0 && !_usingSampleData) _usingSampleData = true;
-      if (_policies.length > 0) return _policies;
+      if (policies.length === 0 && !_usingSampleData) _usingSampleData = true;
+      if (policies.length > 0) {
+        const missingBodies = policies.filter(
+          (policy) => !policy.body.some((block) => block.text?.trim())
+        );
+        if (IS_PRODUCTION && missingBodies.length > 0) {
+          throw new Error(
+            '[data] Production build failed: policy pages are missing body content: ' +
+            `${missingBodies.map((policy) => policy.slug).join(', ')}. ` +
+            'Add owner-approved policy text in Sanity before deploying.'
+          );
+        }
+        _policies = policies;
+        return _policies;
+      }
     } catch (err) {
       if (IS_PRODUCTION) throw err;
       console.warn('[data] Sanity unreachable in dev; using sample policies.', err);
@@ -192,7 +204,7 @@ export async function getPolicies(): Promise<PolicyPage[]> {
 /* Derived helpers used by pages                                       */
 /* ------------------------------------------------------------------ */
 
-export async function getProductsByType(type: 'original' | 'replica'): Promise<Product[]> {
+export async function getProductsByType(type: 'original' | 'master-grade'): Promise<Product[]> {
   const all = await getProducts();
   return all.filter((p) => p.type === type);
 }
@@ -205,10 +217,10 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
 export interface BrandInType {
   brand: Brand;
   count: number;
-  type: 'original' | 'replica';
+  type: 'original' | 'master-grade';
 }
 
-export async function getBrandsByType(type: 'original' | 'replica'): Promise<BrandInType[]> {
+export async function getBrandsByType(type: 'original' | 'master-grade'): Promise<BrandInType[]> {
   const products = await getProductsByType(type);
   const map = new Map<string, BrandInType>();
   for (const p of products) {
@@ -220,7 +232,7 @@ export async function getBrandsByType(type: 'original' | 'replica'): Promise<Bra
   return [...map.values()].sort((a, b) => a.brand.name.localeCompare(b.brand.name));
 }
 
-export async function getFeatured(type: 'original' | 'replica', max = 8): Promise<Product[]> {
+export async function getFeatured(type: 'original' | 'master-grade', max = 8): Promise<Product[]> {
   const products = await getProductsByType(type);
   return products.filter((p) => p.featured).slice(0, max);
 }

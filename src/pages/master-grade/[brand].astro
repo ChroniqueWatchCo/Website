@@ -1,35 +1,29 @@
 ---
-/** /replica/[brand]/ — brand sub-collection (Section 8.5). */
+/** /master-grade/[brand]/ — brand sub-collection (Section 8.5). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import { getBrandsByType, getPolicies, getProductsByType, getSettings } from '../../lib/data';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const type of ['original', 'replica'] as const) {
-    const brands = await getBrandsByType(type);
-    for (const b of brands) {
-      paths.push({ params: { brand: b.brand.slug }, props: { type, brand: b.brand } });
-    }
-  }
-  return paths;
+  const brands = await getBrandsByType('master-grade');
+  return brands.map((b) => ({ params: { brand: b.brand.slug }, props: { brand: b.brand } }));
 }
 
-const { type, brand } = Astro.props as { type: 'original' | 'replica'; brand: { name: string; slug: string } };
+const { brand } = Astro.props as { brand: { name: string; slug: string } };
 const settings = await getSettings();
 const policies = await getPolicies();
-const all = await getProductsByType(type);
+const all = await getProductsByType('master-grade');
 const products = all.filter((p) => p.brand?.slug === brand.slug);
 
-const word = type === 'original' ? 'Original' : 'Replica';
+const word = 'Master Grade';
 ---
 <BaseLayout
   settings={settings}
   policies={policies}
   title={`${brand.name} ${word} Watches (${products.length}) — ${settings.storeName}`}
   description={`${word} ${brand.name} watches from ${settings.storeName}. Browse clear photos, then order on WhatsApp.`}
-  path={`/${type}/${brand.slug}/`}
+  path={`/master-grade/${brand.slug}/`}
 >
   <div class="container">
     <Breadcrumbs current={`${brand.name} ${word.toLowerCase()}`} />

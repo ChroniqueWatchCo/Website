@@ -1,6 +1,6 @@
 /** Shared domain types for the watch store. */
 
-export type WatchType = 'original' | 'replica';
+export type WatchType = 'original' | 'master-grade';
 export type Gender = 'men' | 'women' | 'unisex';
 export type Movement = 'automatic' | 'quartz' | 'manual';
 export type Condition = 'new' | 'pre-owned';
@@ -67,8 +67,6 @@ export interface SiteSettings {
   trustItems: string[];
   paymentTerms?: string;
   deliveryNote?: string;
-  replicaDisclosure: string;
-  footerReplicaNote: string;
   contactPhone?: string;
   contactEmail?: string;
   address?: string;
@@ -82,7 +80,7 @@ export interface SiteSettings {
   ogImage?: ProductImage;
 }
 
-export type PolicyCategory = 'general' | 'original' | 'replica';
+export type PolicyCategory = 'general' | 'original' | 'master-grade';
 
 /** Minimal Portable-Text-ish block model so policies render without a PT library. */
 export interface PolicyBlock {

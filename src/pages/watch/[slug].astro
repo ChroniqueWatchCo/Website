@@ -27,7 +27,7 @@ const policies = await getPolicies();
 const related = await getRelated(product);
 
 const canonical = absoluteUrl(String(Astro.site), `/watch/${product.slug}/`);
-const isReplica = product.type === 'replica';
+const typeLabel = product.type === 'original' ? 'Original' : 'Master Grade';
 const mainImg = product.images[0];
 
 /* Policy links for this product's type (Section 2.5). */
@@ -55,10 +55,10 @@ const jsonLd = {
   },
 };
 
-const title = `${product.name} — ${isReplica ? 'Replica' : 'Original'} Watch | ${settings.storeName}`;
+const title = `${product.name} — ${typeLabel} Watch | ${settings.storeName}`;
 const description =
   product.shortDescription ??
-  `${product.name} (${isReplica ? 'Replica' : 'Original'}). Order on WhatsApp.`;
+  `${product.name} (${typeLabel}). Order on WhatsApp.`;
 const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.ogImage) : null;
 ---
 <BaseLayout
@@ -97,10 +97,6 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
           large={true}
         />
 
-        {isReplica && (
-          <p class="disclosure" role="note">⚠ {settings.replicaDisclosure}</p>
-        )}
-
         <OrderButton product={product} settings={settings} url={canonical} large={true} />
 
         {paymentNote && (
@@ -115,8 +111,8 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
 
         {(warranty || returns) && (
           <ul class="policy-links">
-            {warranty && <li><a href={`/policies/${warranty.slug}/`}>Warranty ({isReplica ? 'Replica' : 'Original'})</a></li>}
-            {returns && <li><a href={`/policies/${returns.slug}/`}>Returns &amp; exchange ({isReplica ? 'Replica' : 'Original'})</a></li>}
+            {warranty && <li><a href={`/policies/${warranty.slug}/`}>Warranty ({typeLabel})</a></li>}
+            {returns && <li><a href={`/policies/${returns.slug}/`}>Returns &amp; exchange ({typeLabel})</a></li>}
             <li><a href="/policies/payment-terms/">Payment terms</a></li>
             <li><a href="/contact/">Questions? Contact us</a></li>
           </ul>
@@ -137,7 +133,7 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
 
     {related.length > 0 && (
       <section class="related">
-        <h2>{isReplica ? 'More replica watches' : 'More original watches'}</h2>
+        <h2>{typeLabel === 'original' ? 'More original watches' : 'More Master Grade watches'}</h2>
         <ProductGrid products={related} currencyLabel={settings.currencyLabel} />
       </section>
     )}
@@ -173,11 +169,6 @@ const pageOg = mainImg ? buildOg(mainImg) : settings.ogImage ? buildOg(settings.
   .badges { display: flex; gap: var(--s-2); align-items: center; margin-bottom: var(--s-2); }
   h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 var(--s-1); }
   .brand-line { color: var(--silver-dim); margin: 0 0 var(--s-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
-  .disclosure {
-    border: 1px solid var(--silver-border); background: var(--surface);
-    color: var(--silver); padding: var(--s-2) var(--s-3); border-radius: 8px;
-    font-size: 0.9rem; margin: var(--s-3) 0;
-  }
   .tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
   .tag--muted { border: 1px solid var(--silver-border); color: var(--silver-dim); }
   .tag--soldout { background: #5a1f1f; color: #ffd9d9; }

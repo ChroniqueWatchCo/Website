@@ -1,5 +1,5 @@
 ---
-/** /replica/ — collection page (Section 8.5). */
+/** /master-grade/ — collection page (Section 8.5). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
@@ -8,32 +8,32 @@ import { getBrandsByType, getPolicies, getProductsByType, getSettings } from '..
 
 const settings = await getSettings();
 const policies = await getPolicies();
-const products = await getProductsByType('replica');
-const brands = await getBrandsByType('replica');
+const products = await getProductsByType('master-grade');
+const brands = await getBrandsByType('master-grade');
 ---
 <BaseLayout
   settings={settings}
   policies={policies}
-  title={`Replica Watches (${products.length}) — ${settings.storeName}`}
-  description={`Replica watches from ${settings.storeName} — clearly labelled, not made or endorsed by the brands they resemble. Order on WhatsApp.`}
-  path="/replica/"
+  title={`Master Grade Watches (${products.length}) — ${settings.storeName}`}
+  description={`Master Grade watches from ${settings.storeName}. Order on WhatsApp.`}
+  path="/master-grade/"
 >
   <div class="container">
-    <Breadcrumbs current="Replica" />
+    <Breadcrumbs current="Master Grade" />
     <header class="collection-head">
       <p class="eyebrow">Collection</p>
-      <h1>Replica watches</h1>
-      <p class="muted">Every watch on this page is labelled Replica. Prices in PKR; ordering is by WhatsApp.</p>
+      <h1>Master Grade watches</h1>
+      <p class="muted">Browse available Master Grade watches. Prices in PKR; ordering is by WhatsApp.</p>
     </header>
 
     {brands.length > 0 && (
       <section class="section-tight" aria-labelledby="ob-h">
-        <h2 id="ob-h" class="sr-only">Browse replica watches by brand</h2>
-        <BrandTiles brands={brands} type="replica" />
+        <h2 id="ob-h" class="sr-only">Browse Master Grade watches by brand</h2>
+        <BrandTiles brands={brands} type="master-grade" />
       </section>
     )}
 
-    <section aria-label="Replica watches list">
+    <section aria-label="Master Grade watches list">
       <p class="count muted" data-count>{products.length} {products.length === 1 ? 'watch' : 'watches'}</p>
       <div data-filters>
         <div class="filters scroll-x" role="group" aria-label="Filter watches">

@@ -40,7 +40,7 @@ const imageProjection = /* groq */ `
 export const productQuery = /* groq */ `
 *[_type == "product"] | order(coalesce(sortOrder, 9999) asc, _createdAt desc) {
   "id": _id,
-  name, slug, type, gender, movement, chronograph, condition,
+  name, "slug": slug.current, type, gender, movement, chronograph, condition,
   price, oldPrice, shortDescription, inStock, featured,
   paymentNoteOverride, sortOrder,
   "createdAt": _createdAt,
@@ -57,8 +57,8 @@ export const settingsQuery = /* groq */ `
   heroHeadline, heroSubline,
   heroImage { ${imageProjection} },
   heroImageMobile { ${imageProjection} },
-  trustItems[] { "text" },
-  paymentTerms, deliveryNote, replicaDisclosure, footerReplicaNote,
+  trustItems[],
+  paymentTerms, deliveryNote,
   contactPhone, contactEmail, address, openingHours,
   instagramUrl, facebookUrl, tiktokUrl, youtubeUrl,
   seoTitle, seoDescription,
@@ -73,13 +73,13 @@ export const policyQuery = /* groq */ `
     "style": select(
       style == "h2" => "h2",
       style == "h3" => "h3",
-      style == "bullet" => "bullet",
-      style == "number" => "number",
+      listItem == "bullet" => "bullet",
+      listItem == "number" => "number",
       "p"
     ),
     "text": pt::text(@),
-    "href": markDefs[style == "link"].href[0],
-    "hrefText": children[mark == ^..markDefs[0]._ref].text[0]
+    "href": markDefs[_type == "link"][0].href,
+    "hrefText": markDefs[_type == "link"][0].text
   }
 }
 `;

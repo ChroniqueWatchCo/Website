@@ -51,12 +51,12 @@ via the schema already wired in `src/lib/sanity.ts` / `src/lib/data.ts`.
 
 ## Content model (Studio left menu)
 
-Products — Original · Products — Replica · All Products · Brands ·
+Products — Original · Products — Master Grade · All Products · Brands ·
 Site Settings (single page for store name, WhatsApp number, hero, trust items,
 payment terms, socials, SEO) · Policy Pages.
 
 Key rules enforced in the Studio:
-- Every product must be honestly marked **Original** or **Replica** (no default).
+- Every product must be marked **Original** or **Master Grade** (no default).
 - 1–8 images required, alt text required, first image = main photo.
 - Sold out = toggle `In Stock` off (page stays live, order button disabled).
 - WhatsApp number lives in **one place** (Site Settings).
@@ -103,7 +103,7 @@ Served from Sanity's CDN via `src/lib/images.ts` (webp/avif, sized, q≈72).
 If free-plan bandwidth ever becomes an issue, that one file can switch to
 Astro's build-time image pipeline.
 
-## Legal note
+## Product categories
 
-Replicas are labelled as replicas everywhere (badge, disclosure, policies) and
-are not represented as genuine brand products. See spec Section 2.9.
+The storefront and Sanity Studio use **Original** and **Master Grade** as the
+two product categories.

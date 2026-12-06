@@ -12,9 +12,9 @@ export function discountPercent(price: number, oldPrice?: number): number | null
   return Math.round((1 - price / oldPrice) * 100);
 }
 
-/** "Original" / "Replica" display label. */
-export function typeLabel(type: 'original' | 'replica'): string {
-  return type === 'original' ? 'Original' : 'Replica';
+/** Product type display label. */
+export function typeLabel(type: 'original' | 'master-grade'): string {
+  return type === 'original' ? 'Original' : 'Master Grade';
 }
 
 /** Capitalize first letter for filter labels etc. */

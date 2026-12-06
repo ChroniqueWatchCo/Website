@@ -8,7 +8,7 @@ export interface WhatsAppLinkOptions {
   phone: string;          // digits only, international format, from Site Settings
   storeName: string;
   productName: string;
-  type: 'original' | 'replica';
+  type: 'original' | 'master-grade';
   price: number;
   currencyLabel: string;  // e.g. "Rs."
   url: string;            // absolute product URL using SITE_URL
@@ -23,7 +23,7 @@ export function isValidWhatsAppNumber(phone: string | undefined | null): boolean
 
 export function buildWhatsAppLink(opts: WhatsAppLinkOptions): string {
   const digits = opts.phone.replace(/\D/g, '');
-  const t = opts.type === 'original' ? 'Original' : 'Replica';
+  const t = opts.type === 'original' ? 'Original' : 'Master Grade';
   const msg =
 `Hi ${opts.storeName}, I want to order this watch:
 • ${opts.productName}

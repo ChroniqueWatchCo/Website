@@ -1,10 +1,10 @@
 ---
-/** Type badge (Section 2.3): Original = solid gold, Replica = silver outline. */
+/** Type badge: Original = solid gold, Master Grade = silver outline. */
 import type { WatchType } from '../lib/types';
 interface Props { type: WatchType; size?: 'sm' | 'md'; }
 const { type, size = 'sm' } = Astro.props;
 ---
-<span class={`badge ${size === 'md' ? 'badge--md' : ''} ${type}`}>{type === 'original' ? 'ORIGINAL' : 'REPLICA'}</span>
+<span class={`badge ${size === 'md' ? 'badge--md' : ''} ${type}`}>{type === 'original' ? 'ORIGINAL' : 'MASTER GRADE'}</span>
 
 <style>
   .badge {
@@ -20,5 +20,5 @@ const { type, size = 'sm' } = Astro.props;
   }
   .badge--md { font-size: 0.8rem; padding: 7px 10px; }
   .original { background: var(--gold); color: var(--on-gold); }
-  .replica { background: transparent; border: 1px solid var(--silver); color: var(--silver); }
+  .master-grade { background: transparent; border: 1px solid var(--silver); color: var(--silver); }
 </style>

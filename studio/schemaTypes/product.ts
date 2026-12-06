@@ -12,36 +12,6 @@ export const product = defineType({
     featured: false,
     // NOTE: `type` intentionally has NO default — owner must choose honestly.
   }),
-  initialValueTemplates: [
-    {
-      templateId: 'product-original',
-      title: 'Original watch',
-      parameters: [{ name: 'type', type: 'string' }],
-      schemaType: 'product',
-      value: () => ({
-        _type: 'product',
-        type: 'original',
-        chronograph: false,
-        condition: 'new',
-        inStock: true,
-        featured: false,
-      }),
-    },
-    {
-      templateId: 'product-replica',
-      title: 'Replica watch',
-      parameters: [{ name: 'type', type: 'string' }],
-      schemaType: 'product',
-      value: () => ({
-        _type: 'product',
-        type: 'replica',
-        chronograph: false,
-        condition: 'new',
-        inStock: true,
-        featured: false,
-      }),
-    },
-  ],
   preview: {
     select: {
       title: 'name',
@@ -52,7 +22,7 @@ export const product = defineType({
     prepare({ title, subtitle, price, media }) {
       return {
         title,
-        subtitle: `${subtitle === 'replica' ? 'REPLICA' : 'ORIGINAL'} · Rs. ${
+        subtitle: `${subtitle === 'master-grade' ? 'MASTER GRADE' : 'ORIGINAL'} · Rs. ${
           typeof price === 'number' ? price.toLocaleString('en-PK') : '?'
         }`,
         media: Array.isArray(media) ? media[0] : undefined,
@@ -75,12 +45,12 @@ export const product = defineType({
     defineField({
       name: 'type',
       title: 'Product Type',
-      description: 'Choose honestly. Replica products must be labelled Replica.',
+      description: 'Choose the correct product category.',
       type: 'string',
       options: {
         list: [
           { title: 'Original', value: 'original' },
-          { title: 'Replica', value: 'replica' },
+          { title: 'Master Grade', value: 'master-grade' },
         ],
         layout: 'radio',
       },

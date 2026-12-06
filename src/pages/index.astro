@@ -15,13 +15,13 @@ import { ogImage as buildOg } from '../lib/images';
 const settings = await getSettings();
 const policies = await getPolicies();
 
-const [originals, replicas, origBrands, repBrands, featOrig, featRep, arrivals] = await Promise.all([
+const [originals, masterGrade, origBrands, masterGradeBrands, featOrig, featMasterGrade, arrivals] = await Promise.all([
   getProductsByType('original'),
-  getProductsByType('replica'),
+  getProductsByType('master-grade'),
   getBrandsByType('original'),
-  getBrandsByType('replica'),
+  getBrandsByType('master-grade'),
   getFeatured('original'),
-  getFeatured('replica'),
+  getFeatured('master-grade'),
   getNewArrivals(8),
 ]);
 
@@ -50,8 +50,8 @@ const webSiteJsonLd = {
 <BaseLayout
   settings={settings}
   policies={policies}
-  title={`${settings.seoTitle ?? `${settings.storeName} — Original & Replica Watches`}`}
-  description={settings.seoDescription ?? 'Browse original and clearly-labelled replica watches. Order on WhatsApp.'}
+  title={`${settings.seoTitle ?? `${settings.storeName} — Original & Master Grade Watches`}`}
+  description={settings.seoDescription ?? 'Browse Original and Master Grade watches. Order on WhatsApp.'}
   ogImage={pageOg}
   jsonLd={[orgJsonLd, webSiteJsonLd]}
   path="/"
@@ -61,10 +61,10 @@ const webSiteJsonLd = {
     <div class="container hero__inner">
       <div class="hero__text">
         <h1>{settings.heroHeadline ?? 'Timepieces worth talking about'}</h1>
-        <p class="muted hero__sub">{settings.heroSubline ?? 'Browse original and replica watches, then order in one tap on WhatsApp.'}</p>
+        <p class="muted hero__sub">{settings.heroSubline ?? 'Browse Original and Master Grade watches, then order in one tap on WhatsApp.'}</p>
         <p class="hero__cta">
           <a class="btn btn-gold" href="/original/" data-astro-prefetch="tap">Shop Original</a>
-          <a class="btn btn-outline" href="/replica/" data-astro-prefetch="tap">Shop Replica</a>
+          <a class="btn btn-outline" href="/master-grade/" data-astro-prefetch="tap">Shop Master Grade</a>
         </p>
       </div>
       {heroImgAttrs && (
@@ -100,10 +100,10 @@ const webSiteJsonLd = {
           </a>
         </li>
         <li>
-          <a href="/replica/" data-astro-prefetch="tap" class="cat">
-            <TypeBadge type="replica" size="md" />
-            <span class="cat__title">Replica watches</span>
-            <span class="muted">{replicas.length} {replicas.length === 1 ? 'watch' : 'watches'}</span>
+          <a href="/master-grade/" data-astro-prefetch="tap" class="cat">
+            <TypeBadge type="master-grade" size="md" />
+            <span class="cat__title">Master Grade watches</span>
+            <span class="muted">{masterGrade.length} {masterGrade.length === 1 ? 'watch' : 'watches'}</span>
           </a>
         </li>
       </ul>
@@ -119,8 +119,8 @@ const webSiteJsonLd = {
       <h2 id="brands-h">Shop by brand</h2>
       <p class="eyebrow">Original</p>
       <BrandTiles brands={origBrands} type="original" />
-      <p class="eyebrow" style="margin-top: var(--s-5);">Replica</p>
-      <BrandTiles brands={repBrands} type="replica" />
+      <p class="eyebrow" style="margin-top: var(--s-5);">Master Grade</p>
+      <BrandTiles brands={masterGradeBrands} type="master-grade" />
     </section>
 
     {/* 5. Best sellers per type */}
@@ -130,10 +130,10 @@ const webSiteJsonLd = {
         <ProductGrid products={featOrig} currencyLabel={settings.currencyLabel} eagerCount={0} />
       </section>
     )}
-    {featRep.length > 0 && (
+    {featMasterGrade.length > 0 && (
       <section class="section below-fold" aria-labelledby="bs-r">
-        <h2 id="bs-r">Best sellers — <span class="hl">Replica</span></h2>
-        <ProductGrid products={featRep} currencyLabel={settings.currencyLabel} />
+        <h2 id="bs-r">Best sellers — <span class="hl">Master Grade</span></h2>
+        <ProductGrid products={featMasterGrade} currencyLabel={settings.currencyLabel} />
       </section>
     )}
 
@@ -147,7 +147,7 @@ const webSiteJsonLd = {
     <section class="section below-fold" aria-labelledby="how">
       <h2 id="how">How ordering works</h2>
       <ol class="steps">
-        <li><strong>Pick a watch.</strong> Every listing shows whether it is Original or Replica.</li>
+        <li><strong>Pick a watch.</strong> Every listing shows whether it is Original or Master Grade.</li>
         <li><strong>Tap “Order on WhatsApp.”</strong> Your message opens with the watch, type and price already filled in.</li>
         <li><strong>Confirm details with the shop.</strong> {settings.paymentTerms ?? 'Payment and delivery terms are confirmed in chat.'}</li>
       </ol>

@@ -32,4 +32,4 @@ Monthly: `npx sanity dataset export production backup-$(date +%F).tar.gz`
 
 ## Structure (left menu)
 
-Products — Original · Products — Replica · All Products · Brands · Site Settings (singleton) · Policy Pages
+Products — Original · Products — Master Grade · All Products · Brands · Site Settings (singleton) · Policy Pages
