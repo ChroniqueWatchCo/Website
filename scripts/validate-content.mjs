@@ -13,7 +13,10 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reportPath = path.join(root, 'dist', 'content-report.json');
 
-const IS_PRODUCTION = process.env.CONTEXT === 'production' || process.env.NETLIFY === 'true';
+const IS_PRODUCTION =
+  process.env.CONTEXT === 'production' ||
+  process.env.NETLIFY === 'true' ||
+  (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main');
 
 if (!existsSync(reportPath)) {
   console.error(

@@ -8,7 +8,10 @@
 import type { Brand, PolicyPage, Product, SiteSettings } from './types';
 import { getClient, policyQuery, productQuery, sanityEnabled, settingsQuery } from './sanity';
 
-export const IS_PRODUCTION = process.env.CONTEXT === 'production' || process.env.NETLIFY === 'true';
+export const IS_PRODUCTION =
+  process.env.CONTEXT === 'production' ||
+  process.env.NETLIFY === 'true' ||
+  (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main');
 
 /* ------------------------------------------------------------------ */
 /* Sample fallback (development only)                                  */
