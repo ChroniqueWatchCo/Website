@@ -261,7 +261,7 @@ export async function getRelated(product: Product, max = 4): Promise<Product[]> 
 
 export function absoluteUrl(site: string | URL | undefined, path: string): string {
   const base = (site ? String(site) : '').trim();
-  const validBase = /^https?:\/\//.test(base) ? base : 'https://REPLACE_ME.netlify.app';
+  const validBase = /^https?:\/\//.test(base) ? base : 'https://chroniquewatchco.pages.dev';
   return new URL(path.startsWith('/') ? path : `/${path}`, validBase.endsWith('/') ? validBase : validBase + '/').toString();
 }
 

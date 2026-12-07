@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Public site URL used for canonicals, sitemap and WhatsApp product links.
-// Set SITE_URL in .env locally and in Netlify site settings for production.
-const site = process.env.SITE_URL || 'https://REPLACE_ME.netlify.app';
+// Set SITE_URL in .env locally and in Cloudflare Pages settings for production.
+const site = process.env.SITE_URL || 'https://chroniquewatchco.pages.dev';
 
 export default defineConfig({
   site,
